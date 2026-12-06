@@ -1,6 +1,9 @@
-import { Download } from "lucide-react";
+import { Download, Lock } from "lucide-react";
 import { Reveal } from "../sumi/Ink";
 import { asset } from "../sumi/hooks";
+
+// Set to false to enable the resume download again.
+const LOCK_RESUME_DOWNLOAD = true;
 
 const softSkills = ["Time Management", "Adaptability", "Communication"];
 const roles = ["UI/UX Designer", "Frontend Developer", "Layout Artist"];
@@ -93,31 +96,46 @@ export default function AboutMe() {
                   </span>
                 </div>
 
-                <div className="mt-12">
-                  <p className="sumi-label mb-4">Soft Skills</p>
-                  <div className="flex flex-wrap gap-2.5">
-                    {softSkills.map((skill) => (
-                      <span
-                        key={skill}
-                        className="f-body rounded-full border px-3.5 py-1.5 text-[0.8rem]"
-                        style={{ color: "var(--ink-soft)", borderColor: "var(--gold-line)", background: "rgba(var(--paper-rgb),0.6)" }}
-                      >
-                        {skill}
-                      </span>
-                    ))}
+                <div className="mt-12 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+                  <div className="min-w-0 flex-1">
+                    <p className="sumi-label mb-4">Soft Skills</p>
+                    <div className="flex flex-wrap gap-2.5">
+                      {softSkills.map((skill) => (
+                        <span
+                          key={skill}
+                          className="f-body rounded-full border px-3.5 py-1.5 text-[0.8rem]"
+                          style={{ color: "var(--ink-soft)", borderColor: "var(--gold-line)", background: "rgba(var(--paper-rgb),0.6)" }}
+                        >
+                          {skill}
+                        </span>
+                      ))}
+                    </div>
                   </div>
-                </div>
 
-                {/* Resume */}
-                <div className="mt-10">
-                  <a
-                    href={asset("resume/Jonaidah-Caris-Resume.pdf")}
-                    download="Jonaidah-Caris-Resume.pdf"
-                    className="sumi-btn sumi-btn-solid sumi-btn-pill"
-                  >
-                    <Download className="size-4" aria-hidden="true" />
-                    Download Resume / CV
-                  </a>
+                  {/* Resume */}
+                  <div className="sm:shrink-0">
+                    {LOCK_RESUME_DOWNLOAD ? (
+                      <button
+                        type="button"
+                        disabled
+                        aria-disabled="true"
+                        title="Resume download is temporarily unavailable"
+                        className="sumi-btn sumi-btn-solid sumi-btn-pill w-full cursor-not-allowed justify-center whitespace-nowrap opacity-60 sm:w-auto"
+                      >
+                        <Lock className="size-4" aria-hidden="true" />
+                        Resume / CV locked
+                      </button>
+                    ) : (
+                      <a
+                        href={asset("resume/Jonaidah-Caris-Resume.pdf")}
+                        download="Jonaidah-Caris-Resume.pdf"
+                        className="sumi-btn sumi-btn-solid sumi-btn-pill w-full justify-center whitespace-nowrap sm:w-auto"
+                      >
+                        <Download className="size-4" aria-hidden="true" />
+                        Download Resume / CV
+                      </a>
+                    )}
+                  </div>
                 </div>
               </div>
             </div>

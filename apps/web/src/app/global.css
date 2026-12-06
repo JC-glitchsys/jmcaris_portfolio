@@ -15,8 +15,8 @@
 }
 
 :root {
-  --paper: #f5f1e8; /* Rice Paper */
-  --paper-rgb: 245, 241, 232;
+  --paper: #fbf9f4; /* Light Rice Paper */
+  --paper-rgb: 251, 249, 244;
   --parchment: #eae3d6; /* Soft Parchment */
   --ink: #1a1a1a; /* Primary Ink */
   --ink-rgb: 26, 26, 26;
@@ -71,7 +71,7 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
   background: var(--paper);
 }
 
