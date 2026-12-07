@@ -1,14 +1,7 @@
 
-# jmcaris_portfolio
+# jmcaris_portfoli
 
 Sumi-e editorial portfolio: React + TypeScript + Tailwind CSS v4 + Framer Motion (Vite, npm workspaces + Turbo).
-
-```bash
-npm install
-npm run dev            # local dev server
-npm run build          # type-check + production build
-npm run build:github   # build for GitHub Pages (/jmcaris_portfolio/)
-```
 
 ## Notes
 
