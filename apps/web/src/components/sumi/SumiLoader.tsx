@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { animate, motion, useAnimationFrame, useMotionTemplate, useMotionValue, useReducedMotion } from "framer-motion";
+import YZhanWeather from "yzhanweather";
 
 import { asset } from "./hooks";
 
@@ -71,12 +72,38 @@ export default function SumiLoader({ onReveal, onDone }: { onReveal: () => void;
   const reduce = useReducedMotion();
   const leaving = useRef(false);
   const callbacks = useRef({ onReveal, onDone });
+  const sceneRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     callbacks.current = { onReveal, onDone };
   });
 
   const [sceneReady, setSceneReady] = useState(false);
   const [exiting, setExiting] = useState(false);
+
+  useEffect(() => {
+    const scene = sceneRef.current;
+    if (!scene || reduce) return;
+
+    const sakura = new YZhanWeather();
+    scene.appendChild(sakura.wrapper);
+    Object.assign(sakura.wrapper.style, {
+      position: "absolute",
+      inset: "0",
+      zIndex: "8",
+      pointerEvents: "none",
+    });
+    Object.assign(sakura.container.style, {
+      position: "absolute",
+      top: "0",
+      left: "0",
+      width: "100%",
+      height: "100%",
+      overflow: "hidden",
+    });
+    sakura.run("sakura", { maxDuration: 6 });
+
+    return () => sakura.destory();
+  }, [reduce]);
 
   const hole = useMotionValue(-18);
   const rotLeft = useMotionValue(0);
@@ -144,6 +171,7 @@ export default function SumiLoader({ onReveal, onDone }: { onReveal: () => void;
       }}
     >
       <motion.div
+        ref={sceneRef}
         className="absolute inset-0"
         aria-hidden="true"
         initial={{ opacity: 0 }}

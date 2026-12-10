@@ -10,6 +10,7 @@ import ToolsSection from "./components/sections/ToolsSection";
 import Navbar from "./components/layout/Navbar";
 import GalleryPage from "./components/gallery/GalleryPage";
 import ScrollManager from "./components/ScrollManager";
+import SmoothScroll from "./components/SmoothScroll";
 import NinjaChatbot from "./components/chat/NinjaChatbot";
 
 // Sumi-e world
@@ -65,6 +66,7 @@ export function App() {
   return (
     <MotionConfig reducedMotion="user">
       <SumiDefs />
+      <SmoothScroll />
       <ScrollProgress />
       <ScrollManager />
       <MusicToggle />

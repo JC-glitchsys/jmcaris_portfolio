@@ -27,6 +27,7 @@ const SPANS_8 = [
   "col-span-1 row-span-2",
   "col-span-2 row-span-1",
 ];
+const VISUAL_EDITORIAL_SLIDE_INTERVAL_MS = 6000;
 
 export default function GalleryPage({ slug }: { slug: GalleryPageData["slug"] }) {
   const page = galleryPages[slug];
@@ -86,7 +87,7 @@ export default function GalleryPage({ slug }: { slug: GalleryPageData["slug"] })
                     className={`group flex w-full flex-col text-left ${isVisualEditorial ? "h-auto" : "h-full"}`}
                   >
                     <span className={`relative block min-h-0 overflow-hidden rounded-[12px] ${isVisualEditorial ? "aspect-square w-full" : "flex-1"}`}>
-                      {item.images ? <GroupCover item={item} /> : <span className="absolute inset-0 block transition-transform duration-700 ease-out group-hover:scale-[1.03]"><GalleryImage item={item} className={isVisualEditorial ? "object-contain" : "object-cover"} /></span>}
+                      {item.images ? <GroupCover item={item} intervalMs={isVisualEditorial ? VISUAL_EDITORIAL_SLIDE_INTERVAL_MS : 2500} /> : <span className="absolute inset-0 block transition-transform duration-700 ease-out group-hover:scale-[1.03]"><GalleryImage item={item} className={isVisualEditorial ? "object-contain" : "object-cover"} /></span>}
                     </span>
                     <span className="mt-3 block">
                       <span className="flex items-baseline justify-between gap-3">
@@ -189,14 +190,14 @@ function FrontendProjectGallery({ items, onOpen }: { items: GalleryPageData["ite
   );
 }
 
-function GroupCover({ item }: { item: NonNullable<GalleryPageData["items"][number]> }) {
+function GroupCover({ item, intervalMs }: { item: NonNullable<GalleryPageData["items"][number]>; intervalMs: number }) {
   const [slide, setSlide] = useState(0);
   const [paused, setPaused] = useState(false);
   useEffect(() => {
     if (paused || !item.images || item.images.length < 2) return;
-    const timer = window.setInterval(() => setSlide((current) => (current + 1) % item.images!.length), 2500);
+    const timer = window.setInterval(() => setSlide((current) => (current + 1) % item.images!.length), intervalMs);
     return () => window.clearInterval(timer);
-  }, [item.images, paused]);
+  }, [item.images, intervalMs, paused]);
   if (!item.images) return null;
-  return <span className="absolute inset-0 bg-[var(--parchment)]" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>{item.images.map((image, i) => <img key={image.image} src={asset(image.image)} alt="" aria-hidden="true" className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-500 ${slide === i ? "opacity-100" : "opacity-0"}`} />)}<span className="absolute inset-x-0 bottom-3 z-10 flex justify-center gap-1.5" aria-hidden="true">{item.images.map((image, dot) => <span key={image.image} className={`size-1.5 rounded-full transition-opacity ${dot === slide ? "bg-white" : "bg-white/55"}`} />)}</span></span>;
+  return <span className="absolute inset-0 bg-[var(--parchment)]" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>{item.images.map((image, i) => <img key={image.image} src={asset(image.image)} alt="" aria-hidden="true" className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-700 ${slide === i ? "opacity-100" : "opacity-0"}`} />)}<span className="absolute inset-x-0 bottom-3 z-10 flex justify-center gap-1.5" aria-hidden="true">{item.images.map((image, dot) => <span key={image.image} className={`size-1.5 rounded-full transition-opacity ${dot === slide ? "bg-white" : "bg-white/55"}`} />)}</span></span>;
 }

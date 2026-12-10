@@ -370,7 +370,7 @@ export default function NinjaChatbot() {
 
               {/* messages */}
               {showArchives ? (
-                <div className="flex-1 overflow-y-auto px-4 py-4" aria-label="Archived conversations">
+                <div className="flex-1 overflow-y-auto px-4 py-4" data-lenis-prevent aria-label="Archived conversations">
                   <div className="mb-3 flex items-center justify-between">
                     <h3 className="text-sm font-semibold">Archived chats</h3>
                     <button type="button" onClick={() => setShowArchives(false)} className="text-xs text-[#777B83] hover:text-[#202124]">Back to chat</button>
@@ -395,6 +395,7 @@ export default function NinjaChatbot() {
                 role="log"
                 aria-live="polite"
                 aria-label="Usapan"
+                data-lenis-prevent
                 className="relative flex-1 space-y-5 overflow-y-auto bg-[#FAFAF8] px-5 py-6"
                 onScroll={handleListScroll}
               >
