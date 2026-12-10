@@ -20,7 +20,8 @@
     "motion": "^14.14.0",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
-    "react-router-dom": "^7.0.0"
+    "react-router-dom": "^7.0.0",
+    "yzhanweather": "^1.0.5"
   },
   "devDependencies": {
     "@eslint/js": "^10",
