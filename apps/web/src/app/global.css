@@ -994,6 +994,70 @@ img {
   -webkit-mask-image: linear-gradient(to right, transparent 0, #000 12%, #000 88%, transparent 100%);
   mask-image: linear-gradient(to right, transparent 0, #000 12%, #000 88%, transparent 100%);
 }
+
+/* ───────── Small-screen layout refinements ───────── */
+@media (max-width: 639px) {
+  .sumi-h2 {
+    font-size: clamp(1.8rem, 7.5vw, 2.45rem);
+    letter-spacing: 0.045em;
+    line-height: 1.18;
+  }
+
+  .sumi-h3 {
+    font-size: clamp(1.3rem, 5.5vw, 1.6rem);
+    letter-spacing: 0.035em;
+  }
+
+  .sumi-text {
+    font-size: 0.92rem;
+    letter-spacing: 0.01em;
+    line-height: 1.8;
+  }
+
+  .sumi-label {
+    letter-spacing: 0.15em;
+  }
+
+  .sumi-btn {
+    min-height: 44px;
+    padding: 0.78rem 1.15rem;
+    font-size: 0.66rem;
+    letter-spacing: 0.12em;
+  }
+
+  .sumi-name-accent {
+    padding-left: 0.45em;
+  }
+
+  .work-card {
+    padding: 10px;
+    border-radius: 18px;
+  }
+
+  .work-previews {
+    height: clamp(176px, 58vw, 208px);
+    gap: 7px;
+  }
+
+  .work-body {
+    padding: 1rem;
+  }
+
+  .testimonial-card {
+    border-radius: 18px;
+  }
+
+  .orbit {
+    max-width: 340px;
+  }
+
+  .orbit-label {
+    max-width: 30vw;
+    white-space: normal;
+    text-align: center;
+  }
+}
+
 /* ink night: dark ink would vanish on the dark paper, so the artwork is flipped to pale ink */
 :root.dark .footer-shrine img {
   filter: invert(0.9) hue-rotate(180deg);

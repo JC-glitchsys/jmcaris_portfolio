@@ -80,7 +80,7 @@ export function App() {
         className="portfolio-root relative min-h-screen overflow-x-clip"
         style={{ background: "transparent", color: "var(--ink)" }}
       >
-        <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 min-[375px]:px-5 sm:px-8 lg:px-12">
           <Navbar />
 
           <Routes>
@@ -99,7 +99,7 @@ export function App() {
               animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
               transition={{ duration: 0.75, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
             >
-              <h1 className="sumi-name text-left !text-[clamp(3.5rem,7.5vw,6rem)]">
+              <h1 className="sumi-name text-left !text-[clamp(2.8rem,12vw,6rem)]">
                 Jonaidah <span className="sumi-name-accent block">Caris</span>
               </h1>
 
