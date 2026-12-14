@@ -1,12 +1,8 @@
-import { Download, Lock } from "lucide-react";
+import { Download } from "lucide-react";
 import { Reveal } from "../sumi/Ink";
 import { asset } from "../sumi/hooks";
 
-// Set to false to enable the resume download again.
-const LOCK_RESUME_DOWNLOAD = true;
-
 const softSkills = ["Time Management", "Adaptability", "Communication"];
-const roles = ["UI/UX Designer", "Frontend Developer", "Layout Artist"];
 
 /*
   Structure note: like Creative, the card wrapper stays the direct child of the section
@@ -25,12 +21,12 @@ export default function AboutMe() {
               </span>
             </div>
 
-            <div className="grid items-start gap-10 md:grid-cols-[190px_minmax(0,1fr)] lg:grid-cols-[230px_minmax(0,1fr)] lg:gap-16">
+            <div className="grid items-stretch gap-10 md:grid-cols-[190px_minmax(0,1fr)] lg:grid-cols-[230px_minmax(0,1fr)] lg:gap-16">
               {/* Profile */}
-              <div className="flex flex-col items-center md:sticky md:top-28">
+              <div className="flex flex-col items-center md:border-r md:border-[color:var(--gold-line)] md:pr-8 lg:pr-12">
                 <div
                   className="size-32 overflow-hidden rounded-full border p-1 shadow-[0_14px_30px_-20px_var(--shadow-ink)] sm:size-36 lg:size-44"
-                  style={{ borderColor: "var(--gold)", background: "var(--card-solid)" }}
+                  style={{ borderColor: "#e05232", background: "var(--card-solid)" }}
                 >
                   <img
                     src={asset("images/profile-brown.jpg")}
@@ -40,30 +36,34 @@ export default function AboutMe() {
                   />
                 </div>
 
-                <div className="mt-6 flex flex-wrap justify-center gap-3">
-                  {roles.map((role) => (
-                    <span key={role} className="sumi-label rounded-full border px-3.5 py-2 !text-[0.58rem]" style={{ borderColor: "var(--gold-line)", background: "rgba(var(--paper-rgb),0.6)" }}>
-                      {role}
-                    </span>
-                  ))}
+                <div className="mt-6 text-center">
+                  <p className="sumi-text !text-base !font-semibold !tracking-normal">Jonaidah Caris</p>
+                  <p className="sumi-text-sm mt-1 text-[0.78rem]">Marawi, Lanao del Sur</p>
                 </div>
+                <a
+                  href={asset("resume/Jonaidah-Caris-Resume.pdf")}
+                  download="Jonaidah-Caris-Resume.pdf"
+                  className="sumi-btn sumi-btn-solid sumi-btn-pill mt-auto max-w-full self-start !gap-2 !px-3 !py-3 !text-[0.55rem] !tracking-[0.1em]"
+                >
+                  <Download className="size-4" aria-hidden="true" />
+                  Download Resume
+                </a>
               </div>
 
               {/* About content */}
               <div className="min-w-0">
                 <h2 className="sumi-h2 !text-[clamp(1.9rem,3.6vw,2.7rem)]">
-                  Hi, I'm Jonaidah Caris
-                  <span className="sumi-accent">.</span>
+                  Hi, I'm Jonaidah!
                 </h2>
 
-                <p className="sumi-text mt-8 max-w-[62ch] !leading-[2]">
+                <p className="sumi-text mt-8 max-w-[62ch] text-justify !leading-[2]">
                   I'm a BS Information Technology student at Mindanao
                   State University, majoring in Database Systems and
                   based in Marawi City. I'm focused on frontend
                   development, with interests in UI/UX and graphic design.
                 </p>
 
-                <p className="sumi-text mt-[1.5em] max-w-[62ch] !leading-[2]">
+                <p className="sumi-text mt-[1.5em] max-w-[62ch] text-justify !leading-[2]">
                   I worked as the UI Designer and Frontend Developer
                   for{" "}
                   <span className="!font-normal" style={{ color: "var(--ink)" }}>
@@ -75,7 +75,7 @@ export default function AboutMe() {
                   chatbot with ChromaDB.
                 </p>
 
-                <p className="sumi-text mt-[1.5em] max-w-[62ch] !leading-[2]">
+                <p className="sumi-text mt-[1.5em] max-w-[62ch] text-justify !leading-[2]">
                   Since February 2025, I've also been a Layout
                   Artist and became Layout Editor for{" "}
                   <span className="!font-normal" style={{ color: "var(--ink)" }}>
@@ -86,18 +86,18 @@ export default function AboutMe() {
                 </p>
 
                 {/* Eligibility */}
-                <div
-                  className="mt-9 inline-flex items-center gap-3 rounded-[10px] border px-4 py-3"
-                  style={{ borderColor: "var(--gold-line)", background: "rgba(var(--paper-rgb),0.6)" }}
-                >
-                  <span className="size-1.5 shrink-0 rotate-45" style={{ background: "var(--gold)" }} />
-                  <span className="sumi-label !text-[0.6rem] !tracking-[0.16em]">
-                    CIVIL SERVICE PROFESSIONAL ELIGIBLE | May 2025
-                  </span>
+                <div className="mt-9 flex items-start gap-3">
+                  <span className="mt-1.5 size-1.5 shrink-0 rotate-45" style={{ background: "var(--gold)" }} />
+                  <div className="flex flex-col gap-1">
+                    <span className="sumi-label !text-[0.6rem] !tracking-[0.12em]">
+                      CIVIL SERVICE PROFESSIONAL ELIGIBLE
+                    </span>
+                    <span className="sumi-text-sm text-[0.72rem]">May 2025</span>
+                  </div>
                 </div>
 
-                <div className="mt-12 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-                  <div className="min-w-0 flex-1">
+                <div className="mt-12">
+                  <div className="min-w-0">
                     <p className="sumi-label mb-4">Soft Skills</p>
                     <div className="flex flex-wrap gap-2.5">
                       {softSkills.map((skill) => (
@@ -112,30 +112,6 @@ export default function AboutMe() {
                     </div>
                   </div>
 
-                  {/* Resume */}
-                  <div className="sm:shrink-0">
-                    {LOCK_RESUME_DOWNLOAD ? (
-                      <button
-                        type="button"
-                        disabled
-                        aria-disabled="true"
-                        title="Resume download is temporarily unavailable"
-                        className="sumi-btn sumi-btn-solid sumi-btn-pill w-full cursor-not-allowed justify-center whitespace-nowrap opacity-60 sm:w-auto"
-                      >
-                        <Lock className="size-4" aria-hidden="true" />
-                        Resume / CV locked
-                      </button>
-                    ) : (
-                      <a
-                        href={asset("resume/Jonaidah-Caris-Resume.pdf")}
-                        download="Jonaidah-Caris-Resume.pdf"
-                        className="sumi-btn sumi-btn-solid sumi-btn-pill w-full justify-center whitespace-nowrap sm:w-auto"
-                      >
-                        <Download className="size-4" aria-hidden="true" />
-                        Download Resume / CV
-                      </a>
-                    )}
-                  </div>
                 </div>
               </div>
             </div>

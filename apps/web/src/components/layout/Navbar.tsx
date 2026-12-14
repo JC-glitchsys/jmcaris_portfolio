@@ -94,25 +94,22 @@ export default function Navbar() {
   }, [menuOpen]);
 
   return (
-    <header className="sumi-nav sticky top-3 z-50 mx-auto flex items-center justify-between gap-3 py-2 pl-2 pr-2 sm:top-4 sm:pl-2.5 sm:pr-3">
-      <NavAnchor id="home" isHome={isHome} onClick={() => setPending("home")} className="group flex items-center gap-3">
+    <header className="sumi-nav sticky top-3 z-50 mx-auto flex w-fit max-w-[calc(100%_-_1.5rem)] items-center justify-between gap-2 px-2 py-1.5 sm:top-4 sm:gap-2.5 sm:px-2.5">
+      <NavAnchor id="home" isHome={isHome} onClick={() => setPending("home")} className="group flex shrink-0 items-center gap-2">
         <div
-          className="size-10 shrink-0 rounded-full border p-[2px] transition-transform duration-300 group-hover:scale-[1.04]"
+          className="size-8 shrink-0 rounded-full border p-[2px] transition-transform duration-300 group-hover:scale-[1.04] sm:size-9"
           style={{ borderColor: "var(--gold)" }}
         >
           <img src={asset("images/profile-brown.jpg")} alt="JM Caris" className="h-full w-full rounded-full object-cover" />
         </div>
         <div className="md:hidden lg:block">
-          <p className="sumi-brand text-[1.12rem]">
-            jmcaris<span className="sumi-accent">.dev</span>
-          </p>
-          <p className="sumi-text-sm mt-0.5 hidden !text-[0.62rem] uppercase tracking-[0.2em] lg:block">
-            Developer & Creative
+          <p className="sumi-brand text-[0.78rem] text-[#e05232] sm:text-[0.82rem]">
+            jmcaris
           </p>
         </div>
       </NavAnchor>
 
-      <nav className="hidden items-center md:flex" aria-label="Primary">
+      <nav className="mr-2 hidden items-center md:ml-4 md:flex lg:ml-5 lg:mr-3" aria-label="Primary">
         {NAV_ITEMS.map(({ id, label }) => {
           const active = activeId === id;
           return (
@@ -138,14 +135,14 @@ export default function Navbar() {
         })}
       </nav>
 
-      <div className="flex items-center gap-2">
+      <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
         <button
           type="button"
           onClick={toggleTheme}
           aria-label={isDarkMode ? "Switch to light mode" : "Switch to ink night mode"}
           aria-pressed={isDarkMode}
           title={isDarkMode ? "Switch to light mode" : "Switch to ink night mode"}
-          className="sumi-tile inline-flex size-10 shrink-0 items-center justify-center !rounded-full transition-colors duration-300 hover:border-[color:var(--gold)] hover:bg-[rgba(201,169,106,0.16)]"
+          className="sumi-tile inline-flex size-8 shrink-0 items-center justify-center !rounded-full transition-colors duration-300 hover:border-[color:var(--gold)] hover:bg-[rgba(201,169,106,0.16)] sm:size-9"
           style={{ color: "var(--ink)", background: "transparent" }}
         >
           {isDarkMode ? (
@@ -166,7 +163,7 @@ export default function Navbar() {
           aria-label={menuOpen ? "Close menu" : "Open menu"}
           aria-expanded={menuOpen}
           aria-controls="mobile-menu"
-          className="sumi-tile inline-flex size-10 shrink-0 items-center justify-center !rounded-full transition hover:bg-[rgba(201,169,106,0.16)] md:hidden"
+          className="sumi-tile inline-flex size-8 shrink-0 items-center justify-center !rounded-full transition hover:bg-[rgba(201,169,106,0.16)] md:hidden sm:size-9"
           style={{ color: "var(--ink)" }}
         >
           {menuOpen ? <X className="size-[18px]" aria-hidden="true" /> : <Menu className="size-[18px]" aria-hidden="true" />}

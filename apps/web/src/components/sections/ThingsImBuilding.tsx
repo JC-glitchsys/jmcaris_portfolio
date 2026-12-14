@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, Layers3 } from "lucide-react";
 import { Reveal, SectionHeading } from "../sumi/Ink";
@@ -61,45 +62,83 @@ function ProjectCard({ project }: { project: Project }) {
         const image = item.image ?? item.images?.[0]?.image;
         return image ? [{ id: item.id, image, focus: item.focus }] : [];
       }).slice(0, 4);
+  const [pendingPreviews, setPendingPreviews] = useState(previews.length);
+  const [showSkeleton, setShowSkeleton] = useState(previews.length > 0);
+
+  useEffect(() => {
+    setPendingPreviews(previews.length);
+    setShowSkeleton(previews.length > 0);
+    const fallback = window.setTimeout(() => setShowSkeleton(false), 4000);
+    return () => window.clearTimeout(fallback);
+  }, [previews.length]);
+
+  useEffect(() => {
+    if (pendingPreviews === 0) setShowSkeleton(false);
+  }, [pendingPreviews]);
+
+  const resolvePreview = () => setPendingPreviews((count) => Math.max(0, count - 1));
 
   return (
     <Link
       to={project.href}
       aria-label={`${project.title}: ${project.cta}`}
+      aria-busy={showSkeleton}
       data-tone={project.tone}
       className={`work-card group ${project.slug === "frontend-projects" ? "work-card-frontend" : ""}`}
     >
-      <span className={`work-previews ${project.slug === "frontend-projects" ? "work-previews-four" : ""}`} aria-hidden="true">
-        {previews.map((item) => (
-          <span key={item.id} className="work-tile">
-            <img
-              src={asset(item.image!)}
-              alt=""
-              loading="lazy"
-              decoding="async"
-              draggable={false}
-              style={{ objectPosition: item.focus ?? "50% 30%" }}
-            />
+      {showSkeleton && (
+        <span className="work-card-skeleton" aria-hidden="true">
+          <span className={`work-previews ${project.slug === "frontend-projects" ? "work-previews-four" : ""}`}>
+            {previews.map((item) => <span key={item.id} className="work-tile work-skeleton-tile" />)}
           </span>
-        ))}
-      </span>
-
-      <span className="work-body">
-        <span className="sumi-label block text-[0.58rem]!" style={{ color: "var(--w-accent)" }}>
-          {project.number} <span aria-hidden="true">/</span> {project.eyebrow}
+          <span className="work-body">
+            <span className="work-skeleton-bar h-2 w-28" />
+            <span className="work-skeleton-bar mt-4 h-5 w-3/4" />
+            <span className="work-skeleton-bar mt-3 h-3 w-full" />
+            <span className="work-skeleton-bar mt-2 h-3 w-4/5" />
+            <span className="mt-5 flex items-center justify-between gap-4 border-t pt-4" style={{ borderColor: "var(--w-edge)" }}>
+              <span className="work-skeleton-bar h-2 w-24" />
+              <span className="work-skeleton-arrow" />
+            </span>
+          </span>
         </span>
-        <span className="sumi-h3 mt-2 block">{project.title}</span>
-        <span className="sumi-text mt-2 block text-[0.85rem]!">{project.description}</span>
+      )}
 
-        <span
-          className="mt-5 flex items-center justify-between gap-4 border-t pt-4"
-          style={{ borderColor: "var(--w-edge)" }}
-        >
-          <span className="sumi-label text-[0.58rem]!" style={{ color: "var(--ink)" }}>
-            {project.cta}
+      <span className={showSkeleton ? "invisible" : "contents"} aria-hidden={showSkeleton}>
+        <span className={`work-previews ${project.slug === "frontend-projects" ? "work-previews-four" : ""}`} aria-hidden="true">
+          {previews.map((item) => (
+            <span key={item.id} className="work-tile">
+              <img
+                src={asset(item.image!)}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                draggable={false}
+                onLoad={resolvePreview}
+                onError={resolvePreview}
+                style={{ objectPosition: item.focus ?? "50% 30%" }}
+              />
+            </span>
+          ))}
+        </span>
+
+        <span className="work-body">
+          <span className="sumi-label block text-[0.58rem]!" style={{ color: "var(--w-accent)" }}>
+            {project.number} <span aria-hidden="true">/</span> {project.eyebrow}
           </span>
-          <span className="work-arrow" aria-hidden="true">
-            <ArrowUpRight className="size-4.5" strokeWidth={1.6} />
+          <span className="sumi-h3 mt-2 block">{project.title}</span>
+          <span className="sumi-text mt-2 block text-[0.85rem]!">{project.description}</span>
+
+          <span
+            className="mt-5 flex items-center justify-between gap-4 border-t pt-4"
+            style={{ borderColor: "var(--w-edge)" }}
+          >
+            <span className="sumi-label text-[0.58rem]!" style={{ color: "var(--ink)" }}>
+              {project.cta}
+            </span>
+            <span className="work-arrow" aria-hidden="true">
+              <ArrowUpRight className="size-4.5" strokeWidth={1.6} />
+            </span>
           </span>
         </span>
       </span>

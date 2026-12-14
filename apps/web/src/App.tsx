@@ -12,6 +12,7 @@ import GalleryPage from "./components/gallery/GalleryPage";
 import ScrollManager from "./components/ScrollManager";
 import SmoothScroll from "./components/SmoothScroll";
 import NinjaChatbot from "./components/chat/NinjaChatbot";
+import SiteTooltips from "./components/ui/SiteTooltips";
 
 // Sumi-e world
 import SumiDefs from "./components/sumi/SumiDefs";
@@ -66,6 +67,7 @@ export function App() {
   return (
     <MotionConfig reducedMotion="user">
       <SumiDefs />
+      <SiteTooltips />
       <SmoothScroll />
       <ScrollProgress />
       <ScrollManager />

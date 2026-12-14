@@ -12,8 +12,8 @@ type Testimonial = {
   rating: number;
   image?: string;
   initials: string;
-  /** Fictional placeholder content, shown with a "Sample" tag. */
-  sample?: boolean;
+  /** Draft copy that still needs to be replaced with the person's real feedback. */
+  draft?: boolean;
 };
 
 const testimonials: Testimonial[] = [
@@ -27,15 +27,6 @@ const testimonials: Testimonial[] = [
     initials: "JM",
   },
   {
-    name: "Design Teammate",
-    role: "Project collaboration",
-    image: asset("images/person3.jpg"),
-    quote:
-      "Jo listened to feedback and made thoughtful changes. The layouts were clear and consistent, and working together made the whole process smoother.",
-    rating: 5,
-    initials: "DT",
-  },
-  {
     name: "Somaimah Ampaso",
     role: "Academic project",
     image: asset("images/person2.jpg"),
@@ -45,31 +36,31 @@ const testimonials: Testimonial[] = [
     initials: "SA",
   },
   {
-    name: "Mika Reyes",
-    role: "Sample: project lead",
+    name: "Mohaymen Omar",
+    role: "Testimonial draft",
     quote:
-      "Sample feedback: clear communication, tidy component structure, and layouts that held up well on small screens. Handoffs were easy to follow.",
+      "Jonaidah was thoughtful and dependable throughout our collaboration. She listened carefully to feedback, communicated clearly, and paid close attention to the details that made the final work feel polished.",
     rating: 5,
-    initials: "MR",
-    sample: true,
+    initials: "MO",
+    draft: true,
   },
   {
-    name: "Daniel Cruz",
-    role: "Sample: code reviewer",
+    name: "Omar Batocala",
+    role: "Testimonial draft",
     quote:
-      "Sample feedback: readable code, sensible naming, and a habit of testing the edge cases before asking for review.",
-    rating: 4.5,
-    initials: "DC",
-    sample: true,
+      "Working with Jonaidah was a smooth experience. She brought care to the design, made thoughtful improvements from feedback, and helped keep the project organized from start to finish.",
+    rating: 5,
+    initials: "OB",
+    draft: true,
   },
   {
-    name: "Lena Okafor",
-    role: "Sample: UI critique partner",
+    name: "Abeer Sharief",
+    role: "Testimonial draft",
     quote:
-      "Sample feedback: she turns vague notes into concrete interface changes and keeps spacing and type consistent from screen to screen.",
+      "Jonaidah has a strong eye for visual detail and a thoughtful approach to her work. She takes feedback well and turns ideas into clear, polished designs that are easy to understand.",
     rating: 5,
-    initials: "LO",
-    sample: true,
+    initials: "AS",
+    draft: true,
   },
 ];
 
@@ -100,8 +91,7 @@ function TestimonialCard({
       data-copy={copy}
       aria-hidden={copy !== 1 || undefined}
       inert={copy !== 1}
-      className="sumi-card slider-card flex flex-col p-7 sm:p-8"
-      style={{ background: "var(--card-solid)" }}
+      className="sumi-card testimonial-card slider-card flex flex-col p-7 sm:p-8"
     >
       <div className="flex items-center justify-between gap-3">
         <div
@@ -131,7 +121,7 @@ function TestimonialCard({
           )}
         </div>
 
-        {testimonial.sample ? (
+        {testimonial.draft ? (
           <span
             className="sumi-label rounded-full border px-2.5 py-1 !text-[0.56rem]"
             style={{
@@ -139,7 +129,7 @@ function TestimonialCard({
               color: "var(--ink-mute)",
             }}
           >
-            Sample
+            Draft
           </span>
         ) : (
           <span
@@ -495,20 +485,22 @@ export default function Testimonials() {
       className="scroll-mt-24 py-16 sm:py-20 lg:py-24"
     >
       <Reveal>
-        <SectionHeading
-          align="center"
-          eyebrow="TESTIMONIALS"
-          icon={
-            <Layers3
-              size={14}
-              style={{ color: "var(--gold-deep)" }}
-              aria-hidden="true"
-            />
-          }
-          subtitle="A few reflections on collaboration, creativity, and the work we build together. Cards tagged Sample are demo placeholders, not real endorsements."
-        >
-          Words from <span className="sumi-accent">others.</span>
-        </SectionHeading>
+        <div className="testimonial-heading">
+          <SectionHeading
+            align="center"
+            eyebrow="TESTIMONIALS"
+            icon={
+              <Layers3
+                size={14}
+                style={{ color: "var(--gold-deep)" }}
+                aria-hidden="true"
+              />
+            }
+            subtitle="A few reflections on collaboration, creativity, and the work we build together. Draft cards are temporary copy to replace with real feedback."
+          >
+            Words from <span className="sumi-accent">others.</span>
+          </SectionHeading>
+        </div>
 
         <div
           onPointerEnter={(e) => {
