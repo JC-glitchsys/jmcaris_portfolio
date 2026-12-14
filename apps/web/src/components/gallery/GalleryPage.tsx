@@ -72,8 +72,8 @@ export default function GalleryPage({ slug }: { slug: GalleryPageData["slug"] })
           </SectionHeading>
         </div>
 
-        {slug === "frontend-projects" ? (
-          <FrontendProjectGallery items={page.items} onOpen={open} />
+        {slug === "frontend-projects" || slug === "ui-ux-design" ? (
+          <FrontendProjectGallery items={page.items} onOpen={open} autoPlay={slug === "frontend-projects"} />
         ) : <ul className={`grid gap-x-4 gap-y-8 sm:gap-x-5 lg:gap-x-6 lg:gap-y-10 ${isVisualEditorial ? "grid-cols-2 sm:grid-cols-3 lg:grid-cols-4" : "auto-rows-[190px] grid-flow-dense grid-cols-2 sm:auto-rows-[240px] lg:auto-rows-[270px] lg:grid-cols-4"}`}>
           {page.items.map((item, i) => {
             const live = isPublicLiveUrl(item.liveUrl);
@@ -116,13 +116,13 @@ export default function GalleryPage({ slug }: { slug: GalleryPageData["slug"] })
   );
 }
 
-function FrontendProjectGallery({ items, onOpen }: { items: GalleryPageData["items"]; onOpen: (index: number, slideIndex: number) => void }) {
+function FrontendProjectGallery({ items, onOpen, autoPlay = true }: { items: GalleryPageData["items"]; onOpen: (index: number, slideIndex: number) => void; autoPlay?: boolean }) {
   const [slides, setSlides] = useState(() => items.map(() => 0));
   const [paused, setPaused] = useState(false);
   const reducedMotion = usePrefersReducedMotion();
 
   useEffect(() => {
-    if (paused || reducedMotion) return;
+    if (paused || reducedMotion || !autoPlay) return;
     const timer = window.setInterval(() => {
       setSlides((current) => current.map((slide, i) => {
         const count = items[i].images?.length ?? 1;
@@ -130,7 +130,7 @@ function FrontendProjectGallery({ items, onOpen }: { items: GalleryPageData["ite
       }));
     }, 4000);
     return () => window.clearInterval(timer);
-  }, [items, paused, reducedMotion]);
+  }, [items, autoPlay, paused, reducedMotion]);
 
   const setSlide = (projectIndex: number, slideIndex: number) => {
     setSlides((current) => current.map((slide, i) => i === projectIndex ? slideIndex : slide));
@@ -167,7 +167,7 @@ function FrontendProjectGallery({ items, onOpen }: { items: GalleryPageData["ite
               <div className="relative" aria-live="polite">
                 {currentImage && (
                   <button type="button" onClick={() => onOpen(projectIndex, activeSlide)} aria-label={`Open ${item.title}, screen ${activeSlide + 1}`} className="block w-full cursor-zoom-in bg-white">
-                    <img src={asset(currentImage.image)} alt={currentImage.alt} draggable={false} className="block h-auto w-full select-none" />
+                    <img src={asset(currentImage.image)} alt={currentImage.alt} loading="lazy" decoding="async" draggable={false} className="block h-auto w-full select-none" />
                   </button>
                 )}
                 {images.length > 1 && <>

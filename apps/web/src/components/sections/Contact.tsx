@@ -87,7 +87,7 @@ export default function Contact() {
             <a
               href={link.href}
               {...(link.external ? { target: "_blank", rel: "noreferrer" } : {})}
-              className="group flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 transition-colors hover:border-sky-200"
+              className="group flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-[0_6px_18px_-14px_rgba(15,23,42,0.35)] transition-[border-color,box-shadow,transform] hover:-translate-y-0.5 hover:border-sky-200 hover:shadow-[0_10px_24px_-14px_rgba(15,23,42,0.32)]"
             >
               <span className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-sky-200 bg-sky-50 text-sky-700 transition-colors group-hover:bg-sky-100">
                 {link.icon}

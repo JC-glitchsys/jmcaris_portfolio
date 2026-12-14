@@ -1,12 +1,4 @@
-/*
-  Gallery content. Everything here is a clearly marked PLACEHOLDER until you add real material:
-    1. Put the screenshot in  public/gallery/<page>/<name>.webp  (or .jpg/.png).
-    2. Set `image` to that path, e.g. "gallery/visual-editorial/cursor-issue-12.webp".
-    3. Set `title` and `caption`.
-    4. Set `liveUrl` ONLY to a real, public https:// deployment. Leave it out otherwise; the
-       "See Live View" button is hidden unless the URL is a valid public https link (never localhost).
-  Items without an `image` render as a labelled placeholder tile.
-*/
+/* Gallery entries reference assets under /public. Keep liveUrl limited to real public deployments. */
 
 export type GalleryItem = {
   id: string;
@@ -125,20 +117,6 @@ export type GalleryPageData = {
   items: GalleryItem[];
 };
 
-const placeholders = (slug: string, label: string, hint: string, count = 6): GalleryItem[] =>
-  Array.from({ length: count }, (_, i) => {
-    const n = String(i + 1).padStart(2, "0");
-    return {
-      id: `${slug}-${n}`,
-      title: `${label} ${n}`,
-      caption: hint,
-    };
-  });
-
-/** Fills the first slots with real work and leaves the rest as placeholders. */
-const withWork = (slots: GalleryItem[], work: Partial<GalleryItem>[]): GalleryItem[] =>
-  slots.map((slot, i) => (work[i] ? { ...slot, ...work[i] } : slot));
-
 export const galleryPages: Record<GalleryPageData["slug"], GalleryPageData> = {
   "visual-editorial": {
     slug: "visual-editorial",
@@ -153,37 +131,44 @@ export const galleryPages: Record<GalleryPageData["slug"], GalleryPageData> = {
     eyebrow: "Interface Design",
     title: "UI/UX ",
     accent: "Design.",
-    subtitle: "Interfaces, prototypes, wireframes, and design systems.",
-    items: withWork(
-      placeholders(
-        "ui-ux-design",
-        "Design project",
-        "Placeholder: add an interface, wireframe, or prototype screenshot and its caption in galleryData.ts.",
-      ),
-      [
-        {
-          title: "Cerydra, profile UI",
-          caption: "Character profile interface with a banner, stat chart, skill tiles, and a blue palette.",
-          alt: "Blue profile interface for a game character with a banner, a line chart, and skill icon tiles.",
-          image: "gallery/ui-ux-design/01.webp",
-          focus: "50% 18%",
-        },
-        {
-          title: "Jade, profile UI",
-          caption: "Purple profile interface with a hero banner, character card, statistics, and quick actions.",
-          alt: "Purple profile interface for a game character with a banner, a character card, and a chart.",
-          image: "gallery/ui-ux-design/02.webp",
-          focus: "50% 20%",
-        },
-        {
-          title: "Mobile app wireframes",
-          caption: "A set of grayscale mobile wireframes covering home, menu, cart, and settings screens.",
-          alt: "Grid of grayscale mobile app wireframe screens for a food ordering app.",
-          image: "gallery/ui-ux-design/03.webp",
-          focus: "50% 12%",
-        },
-      ],
-    ),
+    subtitle: "Selected interface work for student services and tourism in Lanao.",
+    items: [
+      {
+        id: "uiux-msu-akan",
+        title: "MSU Akan Student Portal",
+        caption: "A student portal concept with sign-in, dashboard, profile, and course management screens.",
+        images: [
+          { image: "gallery/ui-ux-design/sign in mini akan project.png", caption: "MSU Akan · Sign in", alt: "MSU Akan student portal sign-in landing page." },
+          { image: "gallery/ui-ux-design/grouped mini uiux activity (1).png", caption: "MSU Akan · Student portal screens", alt: "Student portal screens for dashboard, profile, courses, and account details." },
+        ],
+      },
+      {
+        id: "uiux-cics-clearance",
+        title: "CICS E-Clearance",
+        caption: "A digital clearance portal concept for student requests, approvals, notifications, and fee payment.",
+        images: [
+          { image: "gallery/ui-ux-design/cics clearance login.png", caption: "CICS E-Clearance · Sign in", alt: "CICS E-Clearance sign-in page and portal introduction." },
+          { image: "gallery/ui-ux-design/register cics clearance.png", caption: "CICS E-Clearance · Registration", alt: "Student registration form for the CICS E-Clearance portal." },
+          { image: "gallery/ui-ux-design/cics clearance payement.png", caption: "CICS E-Clearance · Payment", alt: "Department payment dialog with QR code and reference number entry." },
+          { image: "gallery/ui-ux-design/grouped mini uiux activity (2).png", caption: "CICS E-Clearance · Interface overview", alt: "Overview collage of student and administrator clearance interfaces." },
+          { image: "gallery/ui-ux-design/grouped mini uiux activity (11).png", caption: "CICS E-Clearance · Student dashboard", alt: "Student dashboard showing clearance progress, status, and notifications." },
+          { image: "gallery/ui-ux-design/grouped mini uiux activity (8).png", caption: "CICS E-Clearance · Clearance records", alt: "Clearance record table with office requirements and approval statuses." },
+        ],
+      },
+      {
+        id: "uiux-lakbay-lanao",
+        title: "LAKBAY LANAO",
+        caption: "A tourism guide experience for Lanao del Sur, from visitor discovery and maps to content management.",
+        liveUrl: "https://lakbay-lanao-system-9e744.web.app/",
+        images: [
+          { image: "gallery/ui-ux-design/grouped mini uiux activity (3).png", caption: "LAKBAY LANAO · Experience overview", alt: "Overview of the LAKBAY LANAO landing page, destination views, and visitor tools." },
+          { image: "gallery/ui-ux-design/grouped mini uiux activity (6).png", caption: "LAKBAY LANAO · Visitor landing page", alt: "Full-page LAKBAY LANAO tourism landing page with featured destinations and travel tools." },
+          { image: "gallery/ui-ux-design/lakbay lanao.jpg", caption: "LAKBAY LANAO · Destination discovery", alt: "Tourism page showing events, destination map, and multimedia gallery." },
+          { image: "gallery/ui-ux-design/lakbay lanao ui ux.png", caption: "LAKBAY LANAO · Search and map", alt: "Destination search panel over the LAKBAY LANAO map and travel page." },
+          { image: "gallery/ui-ux-design/grouped mini uiux activity (4).png", caption: "LAKBAY LANAO · Content management", alt: "Staff interface concepts for managing tourism data, content, accounts, and ratings." },
+        ],
+      },
+    ],
   },
   "frontend-projects": {
     slug: "frontend-projects",
