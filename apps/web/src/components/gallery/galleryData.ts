@@ -138,7 +138,7 @@ export const galleryPages: Record<GalleryPageData["slug"], GalleryPageData> = {
       {
         id: "uiux-msu-akan",
         title: "MSU Akan Student Portal",
-        logo: "logo/msu lms.png",
+        logo: "logo/MSU-OFFICIAL-LOGO-Original-2MB.png",
         caption: "A student portal concept with sign-in, dashboard, profile, and course management screens.",
         images: [
           { image: "gallery/ui-ux-design/sign in mini akan project.png", caption: "MSU Akan · Sign in", alt: "MSU Akan student portal sign-in landing page." },
