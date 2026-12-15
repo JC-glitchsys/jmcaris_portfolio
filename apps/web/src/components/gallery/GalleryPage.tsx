@@ -146,7 +146,14 @@ function FrontendProjectGallery({ items, onOpen, autoPlay = true }: { items: Gal
           <li key={item.id} className="mx-auto max-w-[1080px]">
             <div className="mb-5 flex flex-col justify-between gap-4 sm:mb-7 sm:flex-row sm:items-end">
               <div>
-                <h2 className="f-body text-[1.1rem] tracking-[0.01em]" style={{ color: "var(--ink)", fontWeight: 700 }}>{item.title}</h2>
+                <h2 className="f-body flex items-center gap-2.5 text-[1.1rem] tracking-[0.01em]" style={{ color: "var(--ink)", fontWeight: 700 }}>
+                  {item.logo && (
+                    <span className="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-lg border p-1" style={{ borderColor: "var(--edge)", background: "var(--card-solid)" }}>
+                      <img src={asset(item.logo)} alt="" aria-hidden="true" className="size-full object-contain" loading="lazy" decoding="async" />
+                    </span>
+                  )}
+                  {item.title}
+                </h2>
                 <p className="sumi-text-sm mt-1 max-w-2xl !text-[0.82rem]" style={{ fontWeight: 500 }}>{item.caption}</p>
               </div>
               {isPublicLiveUrl(item.liveUrl) ? (
