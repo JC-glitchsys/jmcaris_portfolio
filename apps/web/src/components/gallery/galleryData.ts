@@ -27,7 +27,7 @@ const visualFiles = [
   "9.2.png", "9.3.png", "9.4.png", "9.5.png", "10.png", "10.2.png", "10.3.png", "10.4.png",
   "10.5.png", "10.6.png", "10.7.png", "10.8.png", "10.9.png", "10.10.png", "10.11.png",
   "10.12.png", "10.13.png", "10.14.png", "11.png", "12.png", "12.1.png", "12.2.png",
-  "12.3.png", "12.4.png", "13.png", "14.png", "15.png", "15.2.png", "15.3.png", "15.4.png",
+  "12.3.png", "12.4.png", "13.png", "15.png", "15.2.png", "15.3.png", "15.4.png",
   "15.5.png", "16.png", "17.png", "19.png", "20.png", "54.png", "66.png",
 ];
 
@@ -57,7 +57,6 @@ const singleTitles: Record<string, string> = {
   "11.png": "T-Rex Softball Win",
   "12.png": "5G in Marawi",
   "13.png": "Alumni Congratulations",
-  "14.png": "Junford Gairanan, Valedictorian",
   "15.png": "Holy Week 2025",
   "16.png": "Join the Editorial Board",
   "17.png": "Join the Editorial Board",
