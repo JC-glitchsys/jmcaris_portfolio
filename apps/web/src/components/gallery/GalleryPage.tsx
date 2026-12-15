@@ -148,8 +148,8 @@ function FrontendProjectGallery({ items, onOpen, autoPlay = true }: { items: Gal
               <div>
                 <h2 className="f-body flex items-center gap-2.5 text-[1.1rem] tracking-[0.01em]" style={{ color: "var(--ink)", fontWeight: 700 }}>
                   {item.logo && (
-                    <span className="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-lg border p-1" style={{ borderColor: "var(--edge)", background: "var(--card-solid)" }}>
-                      <img src={asset(item.logo)} alt="" aria-hidden="true" className="size-full object-contain" loading="lazy" decoding="async" />
+                    <span className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-xl p-1" style={{ background: "var(--card-solid)", boxShadow: "0 2px 8px -4px var(--shadow-ink)" }}>
+                      <img src={asset(item.logo)} alt="" aria-hidden="true" className="size-full rounded-lg object-contain" loading="lazy" decoding="async" />
                     </span>
                   )}
                   {item.title}
