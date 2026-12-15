@@ -90,7 +90,7 @@ const visualItems: GalleryItem[] = (() => {
       items.push({
         id: `visual-editorial-group-${groupId}`,
         title: groupTitles[groupId] ?? `Editorial Collection ${groupId}`,
-        caption: `${slides.length} related designs.`,
+        caption: "Visual and editorial design.",
         images: slides.map(({ file }, i) => ({
           image: `gallery/visual-editorial/${file}`,
           caption: `${groupTitles[groupId] ?? `Editorial Collection ${groupId}`} · Image ${i + 1}`,

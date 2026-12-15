@@ -91,7 +91,7 @@ export default function GalleryPage({ slug }: { slug: GalleryPageData["slug"] })
                     </span>
                     <span className="mt-3 block">
                       <span className="flex items-baseline justify-between gap-3">
-                        <span className="f-body truncate text-[1.1rem] font-semibold tracking-[0.01em]" style={{ color: "var(--ink)" }}>
+                        <span className="f-body truncate text-[1.1rem] font-bold tracking-[0.01em]" style={{ color: "var(--ink)" }}>
                           {item.title}
                         </span>
                         {live && (
@@ -100,7 +100,7 @@ export default function GalleryPage({ slug }: { slug: GalleryPageData["slug"] })
                           </span>
                         )}
                       </span>
-                      <span className="sumi-text-sm mt-0.5 line-clamp-2 block !text-[0.74rem] !leading-snug">{item.caption}</span>
+                      <span className="sumi-text-sm mt-0.5 line-clamp-2 block !text-[0.82rem] !leading-snug" style={{ fontWeight: 500 }}>{item.caption}</span>
                     </span>
                   </button>
                 </Reveal>
