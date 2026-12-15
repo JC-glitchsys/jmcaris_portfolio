@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Archive, ArrowDown, ArrowUp, History as HistoryIcon, Plus, Trash2 } from "lucide-react";
+import { Archive, ArrowDown, ArrowUp, History as HistoryIcon, MoreVertical, Trash2 } from "lucide-react";
 
 import { asset } from "../sumi/hooks";
 
@@ -497,7 +497,7 @@ export default function NinjaChatbot() {
                 >
                   <div className="relative shrink-0">
                     <button type="button" onClick={() => setShowActions((value) => !value)} aria-label="More chat actions" aria-expanded={showActions} className="flex size-9 items-center justify-center rounded-full text-[#777B83] transition-colors hover:bg-[#F0F1F3] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#727780]">
-                      <Plus size={18} aria-hidden="true" />
+                      <MoreVertical size={18} aria-hidden="true" />
                     </button>
                     {showActions && <div className="absolute bottom-full left-0 z-20 mb-2 w-52 rounded-xl border border-[#E7E8EB] bg-white p-1.5 shadow-xl">
                       <button type="button" onClick={() => { setShowActions(false); setConfirmAction("archive"); }} className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-xs text-[#34363B] transition-colors hover:bg-[#F4F5F6]"><Archive size={15} aria-hidden="true" className="text-[#777B83]" /> Archive conversation</button>
