@@ -138,6 +138,7 @@ export const galleryPages: Record<GalleryPageData["slug"], GalleryPageData> = {
       {
         id: "uiux-msu-akan",
         title: "MSU Akan Student Portal",
+        logo: "logo/msu lms.png",
         caption: "A student portal concept with sign-in, dashboard, profile, and course management screens.",
         images: [
           { image: "gallery/ui-ux-design/sign in mini akan project.png", caption: "MSU Akan · Sign in", alt: "MSU Akan student portal sign-in landing page." },
@@ -147,6 +148,7 @@ export const galleryPages: Record<GalleryPageData["slug"], GalleryPageData> = {
       {
         id: "uiux-cics-clearance",
         title: "CICS E-Clearance",
+        logo: "logo/cics-clearance-logo.png",
         caption: "A digital clearance portal concept for student requests, approvals, notifications, and fee payment.",
         images: [
           { image: "gallery/ui-ux-design/cics clearance login.png", caption: "CICS E-Clearance · Sign in", alt: "CICS E-Clearance sign-in page and portal introduction." },
@@ -160,6 +162,7 @@ export const galleryPages: Record<GalleryPageData["slug"], GalleryPageData> = {
       {
         id: "uiux-lakbay-lanao",
         title: "LAKBAY LANAO",
+        logo: "logo/LAKBAY LANAO FIGURES.png",
         caption: "A tourism guide experience for Lanao del Sur, from visitor discovery and maps to content management.",
         liveUrl: "https://lakbay-lanao-system-9e744.web.app/",
         images: [
