@@ -183,7 +183,7 @@ export const galleryPages: Record<GalleryPageData["slug"], GalleryPageData> = {
         id: "frontend-pair-me",
         title: "PAIR ME",
         logo: "logo/pair me.png",
-        caption: "A closer look at the PAIR ME frontend, shown screen by screen.",
+        caption: "A tool for pairing pastel colors and fonts.",
         liveUrl: "https://jc-glitchsys.github.io/pair-me/",
         images: ["2.png", "2.1.png", "2.2.png", "2.3.png", "2.4.png"].map((file, i) => ({
           image: `gallery/frontend-projects/PAIR ME/${file}`,
@@ -195,7 +195,7 @@ export const galleryPages: Record<GalleryPageData["slug"], GalleryPageData> = {
         id: "frontend-lakbay-lanao",
         title: "LAKBAY LANAO",
         logo: "logo/LAKBAY LANAO FIGURES.png",
-        caption: "A closer look at the LAKBAY LANAO frontend, shown screen by screen.",
+        caption: "A tourism guide to destinations across Lanao del Sur.",
         liveUrl: "https://lakbay-lanao-system-9e744.web.app/",
         images: ["1.png", "1.1.png", "1.2.png", "1.3.png", "1.4.png", "1.5.png", "1.6.png", "1.7.png", "1.7 (2).png", "1.8.png", "1.9.png"].map((file, i) => ({
           image: `gallery/frontend-projects/LAKBAY LANAO/${file}`,
@@ -207,7 +207,7 @@ export const galleryPages: Record<GalleryPageData["slug"], GalleryPageData> = {
         id: "frontend-msu-lms",
         title: "MSU LMS",
         logo: "logo/msu lms.png",
-        caption: "A closer look at the MSU LMS frontend, shown screen by screen.",
+        caption: "A learning management system for courses and activities.",
         images: ["3.png", "3.1.png", "3.2.png", "3.3.png", "3.4.png", "3.5.png", "3.6.png"].map((file, i) => ({
           image: `gallery/frontend-projects/MSU LMS/${file}`,
           caption: `MSU LMS · Screen ${i + 1}`,
@@ -218,7 +218,7 @@ export const galleryPages: Record<GalleryPageData["slug"], GalleryPageData> = {
         id: "frontend-cics-clearance",
         title: "CICS Clearance",
         logo: "logo/cics-clearance-logo.png",
-        caption: "A closer look at the CICS Clearance frontend, shown screen by screen.",
+        caption: "A student clearance system for requests and approvals.",
         images: ["1.png", "2.png", "3.png", "5.png", "6.png", "7.png", "8.png", "9.png", "10.png"].map((file, i) => ({
           image: `gallery/frontend-projects/CICS Clearance/${file}`,
           caption: `CICS Clearance · Screen ${i + 1}`,
