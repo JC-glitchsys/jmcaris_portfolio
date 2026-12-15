@@ -41,6 +41,14 @@ const API_URL: string =
   (import.meta.env.VITE_CHAT_API_URL as string | undefined)?.trim() ||
   DEFAULT_API_URL;
 
+function renderAssistantText(text: string) {
+  return text.split(/(\*\*[^*]+\*\*)/g).map((part, index) =>
+    part.startsWith("**") && part.endsWith("**")
+      ? <strong key={index} className="font-semibold">{part.slice(2, -2)}</strong>
+      : part,
+  );
+}
+
 export default function NinjaChatbot() {
   const reduce = useReducedMotion();
   const panelId = useId();
@@ -420,7 +428,7 @@ export default function NinjaChatbot() {
                             }
                       }
                     >
-                      {m.text}
+                      {m.role === "assistant" ? renderAssistantText(m.text) : m.text}
                     </p>
                   </motion.div>
                 ))}
