@@ -40,14 +40,16 @@ export default function AboutMe() {
                   <p className="sumi-text !text-base !font-semibold !tracking-normal">Jonaidah Caris</p>
                   <p className="sumi-text-sm mt-1 text-[0.78rem]">Marawi, Lanao del Sur</p>
                 </div>
-                <a
-                  href={asset("resume/Jonaidah-Caris-Resume.pdf")}
-                  download="Jonaidah-Caris-Resume.pdf"
-                  className="sumi-btn sumi-btn-solid sumi-btn-pill mt-auto max-w-full self-start !gap-2 !px-3 !py-3 !text-[0.55rem] !tracking-[0.1em]"
+                <button
+                  type="button"
+                  disabled
+                  aria-label="Download Resume (currently unavailable)"
+                  title="Resume download will be available when you apply"
+                  className="sumi-btn sumi-btn-pill mt-auto max-w-full self-start !gap-2 !border-gray-500 !bg-gray-400 !px-3 !py-3 !text-[0.55rem] !tracking-[0.1em] !text-gray-800 opacity-100 cursor-not-allowed"
                 >
                   <Download className="size-4" aria-hidden="true" />
                   Download Resume
-                </a>
+                </button>
               </div>
 
               {/* About content */}

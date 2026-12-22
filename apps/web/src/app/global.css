@@ -716,6 +716,8 @@ img {
 .work-previews-four {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-template-rows: repeat(2, minmax(0, 1fr));
+  height: auto;
+  aspect-ratio: 1;
 }
 .work-previews-four .work-tile:first-child {
   grid-row: auto;

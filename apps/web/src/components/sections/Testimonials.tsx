@@ -36,24 +36,6 @@ const testimonials: Testimonial[] = [
     initials: "SA",
   },
   {
-    name: "Mohaymen Omar",
-    role: "Testimonial draft",
-    quote:
-      "Jonaidah was thoughtful and dependable throughout our collaboration. She listened carefully to feedback, communicated clearly, and paid close attention to the details that made the final work feel polished.",
-    rating: 5,
-    initials: "MO",
-    draft: true,
-  },
-  {
-    name: "Omar Batocala",
-    role: "Testimonial draft",
-    quote:
-      "Working with Jonaidah was a smooth experience. She brought care to the design, made thoughtful improvements from feedback, and helped keep the project organized from start to finish.",
-    rating: 5,
-    initials: "OB",
-    draft: true,
-  },
-  {
     name: "Abeer Sharief",
     role: "Testimonial draft",
     quote:
@@ -74,7 +56,7 @@ const CARD_GAP = 20;
 /*
   Three identical copies sit side by side so the slider can loop in both directions.
   Only copy 1 is real content: copies 0 and 2 are aria-hidden and inert visual duplicates,
-  so there are still exactly six testimonials for assistive tech and keyboards.
+  so assistive tech and keyboards only encounter the real testimonials.
 */
 const COPIES = [0, 1, 2];
 

@@ -87,20 +87,26 @@ export default function Contact() {
             <a
               href={link.href}
               {...(link.external ? { target: "_blank", rel: "noreferrer" } : {})}
-              className="group flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-[0_6px_18px_-14px_rgba(15,23,42,0.35)] transition-[border-color,box-shadow,transform] hover:-translate-y-0.5 hover:border-sky-200 hover:shadow-[0_10px_24px_-14px_rgba(15,23,42,0.32)]"
+              className="group flex items-center gap-3 rounded-[20px] border p-4 transition-[border-color,box-shadow,transform] hover:-translate-y-0.5"
+              style={{
+                borderColor: "rgba(201, 169, 106, 0.52)",
+                background: "rgba(255, 255, 255, 0.76)",
+                boxShadow: "0 1px 2px rgba(var(--ink-rgb), 0.04), 0 12px 28px -20px rgba(138, 107, 40, 0.3)",
+                backdropFilter: "blur(6px)",
+              }}
             >
-              <span className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-sky-200 bg-sky-50 text-sky-700 transition-colors group-hover:bg-sky-100">
+              <span className="flex size-11 shrink-0 items-center justify-center rounded-xl border text-[var(--gold-deep)]" style={{ borderColor: "var(--gold-line)", background: "rgba(255, 255, 255, 0.76)" }}>
                 {link.icon}
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block text-sm font-medium text-slate-800">
+                <span className="block text-sm font-medium text-[var(--ink)]">
                   {link.label}
                   {link.external && <span className="sr-only"> (opens in a new tab)</span>}
                 </span>
-                <span className="mt-1 block text-xs text-slate-500">{link.note}</span>
+                <span className="mt-1 block text-xs text-[var(--ink-soft)]">{link.note}</span>
               </span>
               <ArrowUpRight
-                className="size-4 shrink-0 text-slate-400 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none"
+                className="size-4 shrink-0 text-[var(--gold-deep)] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none"
                 aria-hidden="true"
               />
             </a>
