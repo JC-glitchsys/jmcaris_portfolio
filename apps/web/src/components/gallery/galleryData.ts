@@ -11,6 +11,8 @@ export type GalleryItem = {
   focus?: string;
   /** Real public deployment URL (https only). */
   liveUrl?: string;
+  /** Optional small project mark shown beside its frontend gallery title. */
+  logo?: string;
   /** Multiple images are treated as a group and opened as a manual slider. */
   images?: GallerySlide[];
 };
@@ -25,7 +27,7 @@ const visualFiles = [
   "9.2.png", "9.3.png", "9.4.png", "9.5.png", "10.png", "10.2.png", "10.3.png", "10.4.png",
   "10.5.png", "10.6.png", "10.7.png", "10.8.png", "10.9.png", "10.10.png", "10.11.png",
   "10.12.png", "10.13.png", "10.14.png", "11.png", "12.png", "12.1.png", "12.2.png",
-  "12.3.png", "12.4.png", "13.png", "14.png", "15.png", "15.2.png", "15.3.png", "15.4.png",
+  "12.3.png", "12.4.png", "13.png", "15.png", "15.2.png", "15.3.png", "15.4.png",
   "15.5.png", "16.png", "17.png", "19.png", "20.png", "54.png", "66.png",
 ];
 
@@ -55,7 +57,6 @@ const singleTitles: Record<string, string> = {
   "11.png": "T-Rex Softball Win",
   "12.png": "5G in Marawi",
   "13.png": "Alumni Congratulations",
-  "14.png": "Junford Gairanan, Valedictorian",
   "15.png": "Holy Week 2025",
   "16.png": "Join the Editorial Board",
   "17.png": "Join the Editorial Board",
@@ -88,7 +89,7 @@ const visualItems: GalleryItem[] = (() => {
       items.push({
         id: `visual-editorial-group-${groupId}`,
         title: groupTitles[groupId] ?? `Editorial Collection ${groupId}`,
-        caption: `${slides.length} related designs.`,
+        caption: "Visual and editorial design.",
         images: slides.map(({ file }, i) => ({
           image: `gallery/visual-editorial/${file}`,
           caption: `${groupTitles[groupId] ?? `Editorial Collection ${groupId}`} · Image ${i + 1}`,
@@ -136,6 +137,7 @@ export const galleryPages: Record<GalleryPageData["slug"], GalleryPageData> = {
       {
         id: "uiux-msu-akan",
         title: "MSU Akan Student Portal",
+        logo: "logo/MSU-OFFICIAL-LOGO-Original-2MB.png",
         caption: "A student portal concept with sign-in, dashboard, profile, and course management screens.",
         images: [
           { image: "gallery/ui-ux-design/sign in mini akan project.png", caption: "MSU Akan · Sign in", alt: "MSU Akan student portal sign-in landing page." },
@@ -145,6 +147,7 @@ export const galleryPages: Record<GalleryPageData["slug"], GalleryPageData> = {
       {
         id: "uiux-cics-clearance",
         title: "CICS E-Clearance",
+        logo: "logo/cics-clearance-logo.png",
         caption: "A digital clearance portal concept for student requests, approvals, notifications, and fee payment.",
         images: [
           { image: "gallery/ui-ux-design/cics clearance login.png", caption: "CICS E-Clearance · Sign in", alt: "CICS E-Clearance sign-in page and portal introduction." },
@@ -158,6 +161,7 @@ export const galleryPages: Record<GalleryPageData["slug"], GalleryPageData> = {
       {
         id: "uiux-lakbay-lanao",
         title: "LAKBAY LANAO",
+        logo: "logo/LAKBAY LANAO FIGURES.png",
         caption: "A tourism guide experience for Lanao del Sur, from visitor discovery and maps to content management.",
         liveUrl: "https://lakbay-lanao-system-9e744.web.app/",
         images: [
@@ -180,7 +184,8 @@ export const galleryPages: Record<GalleryPageData["slug"], GalleryPageData> = {
       {
         id: "frontend-pair-me",
         title: "PAIR ME",
-        caption: "A closer look at the PAIR ME frontend, shown screen by screen.",
+        logo: "logo/pair me.png",
+        caption: "A tool for pairing pastel colors and fonts.",
         liveUrl: "https://jc-glitchsys.github.io/pair-me/",
         images: ["2.png", "2.1.png", "2.2.png", "2.3.png", "2.4.png"].map((file, i) => ({
           image: `gallery/frontend-projects/PAIR ME/${file}`,
@@ -191,7 +196,8 @@ export const galleryPages: Record<GalleryPageData["slug"], GalleryPageData> = {
       {
         id: "frontend-lakbay-lanao",
         title: "LAKBAY LANAO",
-        caption: "A closer look at the LAKBAY LANAO frontend, shown screen by screen.",
+        logo: "logo/LAKBAY LANAO FIGURES.png",
+        caption: "A tourism guide to destinations across Lanao del Sur.",
         liveUrl: "https://lakbay-lanao-system-9e744.web.app/",
         images: ["1.png", "1.1.png", "1.2.png", "1.3.png", "1.4.png", "1.5.png", "1.6.png", "1.7.png", "1.7 (2).png", "1.8.png", "1.9.png"].map((file, i) => ({
           image: `gallery/frontend-projects/LAKBAY LANAO/${file}`,
@@ -202,7 +208,8 @@ export const galleryPages: Record<GalleryPageData["slug"], GalleryPageData> = {
       {
         id: "frontend-msu-lms",
         title: "MSU LMS",
-        caption: "A closer look at the MSU LMS frontend, shown screen by screen.",
+        logo: "logo/msu lms.png",
+        caption: "A learning management system for courses and activities.",
         images: ["3.png", "3.1.png", "3.2.png", "3.3.png", "3.4.png", "3.5.png", "3.6.png"].map((file, i) => ({
           image: `gallery/frontend-projects/MSU LMS/${file}`,
           caption: `MSU LMS · Screen ${i + 1}`,
@@ -212,7 +219,8 @@ export const galleryPages: Record<GalleryPageData["slug"], GalleryPageData> = {
       {
         id: "frontend-cics-clearance",
         title: "CICS Clearance",
-        caption: "A closer look at the CICS Clearance frontend, shown screen by screen.",
+        logo: "logo/cics-clearance-logo.png",
+        caption: "A student clearance system for requests and approvals.",
         images: ["1.png", "2.png", "3.png", "5.png", "6.png", "7.png", "8.png", "9.png", "10.png"].map((file, i) => ({
           image: `gallery/frontend-projects/CICS Clearance/${file}`,
           caption: `CICS Clearance · Screen ${i + 1}`,

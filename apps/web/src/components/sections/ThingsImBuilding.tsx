@@ -8,8 +8,6 @@ import { galleryPages, type GalleryPageData } from "../gallery/galleryData";
 type Tone = "gray" | "orange" | "blue";
 
 type Project = {
-  number: string;
-  eyebrow: string;
   title: string;
   description: string;
   slug: GalleryPageData["slug"];
@@ -23,8 +21,6 @@ type ProjectPreview = { id: string; image: string; focus?: string };
 
 const projects: Project[] = [
   {
-    number: "01",
-    eyebrow: "VISUAL COMMUNICATION",
     title: "Visual & Editorial",
     description: "Layouts, pubmats, and publication releases.",
     slug: "visual-editorial",
@@ -33,8 +29,6 @@ const projects: Project[] = [
     tone: "blue",
   },
   {
-    number: "02",
-    eyebrow: "INTERFACE DESIGN",
     title: "UI/UX Design",
     description: "Interfaces, prototypes, and design systems.",
     slug: "ui-ux-design",
@@ -43,8 +37,6 @@ const projects: Project[] = [
     tone: "orange",
   },
   {
-    number: "03",
-    eyebrow: "WEB DEVELOPMENT",
     title: "Frontend Projects",
     description: "React websites and interactive experiences.",
     slug: "frontend-projects",
@@ -55,9 +47,10 @@ const projects: Project[] = [
 ];
 
 function ProjectCard({ project }: { project: Project }) {
-  // Use the requested artwork as the three cover tiles on the main page.
+  const hasFourPreviews = project.slug === "visual-editorial" || project.slug === "frontend-projects";
+  // Use four evenly sized cover tiles for Visual & Editorial.
   const previews: ProjectPreview[] = project.slug === "visual-editorial"
-    ? ["7.3.png", "11.png", "1.4.png"].map((file) => ({ id: file, image: `gallery/visual-editorial/${file}` }))
+    ? ["7.3.png", "11.png", "1.4.png", "2.1.png"].map((file) => ({ id: file, image: `gallery/visual-editorial/${file}` }))
     : galleryPages[project.slug].items.flatMap((item) => {
         const image = item.image ?? item.images?.[0]?.image;
         return image ? [{ id: item.id, image, focus: item.focus }] : [];
@@ -88,12 +81,11 @@ function ProjectCard({ project }: { project: Project }) {
     >
       {showSkeleton && (
         <span className="work-card-skeleton" aria-hidden="true">
-          <span className={`work-previews ${project.slug === "frontend-projects" ? "work-previews-four" : ""}`}>
+          <span className={`work-previews ${hasFourPreviews ? "work-previews-four" : ""}`}>
             {previews.map((item) => <span key={item.id} className="work-tile work-skeleton-tile" />)}
           </span>
           <span className="work-body">
-            <span className="work-skeleton-bar h-2 w-28" />
-            <span className="work-skeleton-bar mt-4 h-5 w-3/4" />
+            <span className="work-skeleton-bar h-5 w-3/4" />
             <span className="work-skeleton-bar mt-3 h-3 w-full" />
             <span className="work-skeleton-bar mt-2 h-3 w-4/5" />
             <span className="mt-5 flex items-center justify-between gap-4 border-t pt-4" style={{ borderColor: "var(--w-edge)" }}>
@@ -105,7 +97,7 @@ function ProjectCard({ project }: { project: Project }) {
       )}
 
       <span className={showSkeleton ? "invisible" : "contents"} aria-hidden={showSkeleton}>
-        <span className={`work-previews ${project.slug === "frontend-projects" ? "work-previews-four" : ""}`} aria-hidden="true">
+        <span className={`work-previews ${hasFourPreviews ? "work-previews-four" : ""}`} aria-hidden="true">
           {previews.map((item) => (
             <span key={item.id} className="work-tile">
               <img
@@ -123,10 +115,7 @@ function ProjectCard({ project }: { project: Project }) {
         </span>
 
         <span className="work-body">
-          <span className="sumi-label block text-[0.58rem]!" style={{ color: "var(--w-accent)" }}>
-            {project.number} <span aria-hidden="true">/</span> {project.eyebrow}
-          </span>
-          <span className="sumi-h3 mt-2 block">{project.title}</span>
+          <span className="sumi-h3 block">{project.title}</span>
           <span className="sumi-text mt-2 block text-[0.85rem]!">{project.description}</span>
 
           <span
@@ -163,7 +152,7 @@ export default function ThingsImBuilding() {
 
         <div className="grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-2 xl:grid-cols-3">
           {projects.map((project, index) => (
-            <Reveal key={project.number} delay={index * 0.12} className="h-full">
+            <Reveal key={project.slug} delay={index * 0.12} className="h-full">
               <ProjectCard project={project} />
             </Reveal>
           ))}
