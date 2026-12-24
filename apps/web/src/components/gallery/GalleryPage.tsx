@@ -200,11 +200,12 @@ function FrontendProjectGallery({ items, onOpen, autoPlay = true }: { items: Gal
 function GroupCover({ item, intervalMs }: { item: NonNullable<GalleryPageData["items"][number]>; intervalMs: number }) {
   const [slide, setSlide] = useState(0);
   const [paused, setPaused] = useState(false);
+  const reducedMotion = usePrefersReducedMotion();
   useEffect(() => {
-    if (paused || !item.images || item.images.length < 2) return;
+    if (paused || reducedMotion || !item.images || item.images.length < 2) return;
     const timer = window.setInterval(() => setSlide((current) => (current + 1) % item.images!.length), intervalMs);
     return () => window.clearInterval(timer);
-  }, [item.images, intervalMs, paused]);
+  }, [item.images, intervalMs, paused, reducedMotion]);
   if (!item.images) return null;
   return <span className="absolute inset-0 bg-[var(--parchment)]" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>{item.images.map((image, i) => <img key={image.image} src={asset(image.image)} alt="" aria-hidden="true" className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-700 ${slide === i ? "opacity-100" : "opacity-0"}`} />)}<span className="absolute inset-x-0 bottom-3 z-10 flex justify-center gap-1.5" aria-hidden="true">{item.images.map((image, dot) => <span key={image.image} className={`size-1.5 rounded-full transition-opacity ${dot === slide ? "bg-white" : "bg-white/55"}`} />)}</span></span>;
 }

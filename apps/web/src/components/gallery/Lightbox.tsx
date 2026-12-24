@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, ChevronLeft, ChevronRight, X } from "lucide-react";
 
@@ -74,10 +75,17 @@ export default function Lightbox({ items, index, onIndexChange, onClose, slideIn
     if (!open) return;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    closeRef.current?.focus();
 
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Tab") {
+        const f = closeRef.current?.closest('[role="dialog"]')?.querySelectorAll<HTMLElement>("button, a[href]");
+        if (!f?.length) return;
+        const edge = e.shiftKey ? f[0] : f[f.length - 1];
+        if (document.activeElement === edge) {
+          e.preventDefault();
+          f[e.shiftKey ? f.length - 1 : 0].focus();
+        }
+      } else if (e.key === "Escape") onClose();
       else if (e.key === "ArrowRight") go(1);
       else if (e.key === "ArrowLeft") go(-1);
     };
@@ -88,14 +96,21 @@ export default function Lightbox({ items, index, onIndexChange, onClose, slideIn
     };
   }, [open, go, onClose]);
 
+  // Focus the close button once on open, not after every slide change.
+  useEffect(() => {
+    if (open) closeRef.current?.focus();
+  }, [open]);
+
   const live = item && isPublicLiveUrl(item.liveUrl) ? item.liveUrl : null;
   const currentImage = slides?.[activeSlide];
 
-  return (
+  // Portal: escapes the page wrapper's stacking context so floating buttons stay underneath.
+  return createPortal(
     <AnimatePresence>
       {open && item && index !== null && (
         <motion.div
           key="lightbox"
+          data-lenis-prevent
           role="dialog"
           aria-modal="true"
           aria-label={`${item.title}, image ${activeSlide + 1} of ${count}`}
@@ -220,6 +235,7 @@ export default function Lightbox({ items, index, onIndexChange, onClose, slideIn
           </div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body,
   );
 }

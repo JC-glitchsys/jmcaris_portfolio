@@ -1065,3 +1065,48 @@ img {
   filter: invert(0.9) hue-rotate(180deg);
   opacity: 0.85;
 }
+
+/* ───────── Polish ───────── */
+.sumi-h2, .sumi-h3 { text-wrap: balance; }
+.sumi-text, .sumi-text-sm { text-wrap: pretty; }
+/* Tailwind v4 lifts with `translate`, so it needs its own transition */
+.sumi-card { transition: translate 0.35s ease, transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease; }
+/* black GitHub / Express marks disappear on ink night */
+:root.dark .orbit-seal img:is([src$="/181717"], [src$="/000000"]) { filter: invert(0.9); }
+/* six nav items on tablets */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .sumi-nav-link { padding-inline: 0.42rem; letter-spacing: 0.05em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sumi-card, .sumi-btn { transition: none; }
+}
+
+/* ───────── Whiter paper, About and Contact ───────── */
+/* same surface as the testimonial cards */
+.about-panel, .contact-card { background: rgba(255, 255, 255, 0.76); border: 1px solid rgba(201, 169, 106, 0.52); box-shadow: 0 1px 2px rgba(var(--ink-rgb), 0.04), 0 12px 28px -20px rgba(138, 107, 40, 0.3); backdrop-filter: blur(6px); }
+.about-panel { border-radius: 20px; }
+:root.dark :is(.about-panel, .contact-card) { background: rgba(var(--paper-rgb), 0.84); border-color: var(--gold-line); }
+.about-arch { border-radius: 999px 999px 16px 16px; border: 1px solid var(--gold-line); padding: 8px; }
+.about-row { border-top: 1px solid var(--edge); }
+.contact-card { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.5rem 1rem 1rem; border-radius: 999px; transition: border-color 0.3s ease, box-shadow 0.3s ease; }
+.contact-card.contact-card:hover { border-color: var(--sun); box-shadow: 0 16px 30px -24px var(--shadow-ink); }
+.contact-seal { display: grid; place-items: center; flex: none; width: 3.25rem; height: 3.25rem; border-radius: 999px; background: var(--ink); color: var(--paper); transition: background-color 0.3s ease; }
+.contact-card:hover .contact-seal { background: var(--sun); color: #fff; }
+.contact-name { display: block; font-family: var(--font-display); font-size: 1.35rem; font-weight: 600; line-height: 1.2; color: var(--ink); }
+
+.about-photo { border-radius: 14px; border: 1px solid var(--gold-line); padding: 6px; }
+.featured-shot { border-radius: 14px; border: 1px solid var(--edge); }
+.featured-shot img { transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+.featured-shot:hover img { transform: scale(1.03); }
+@media (prefers-reduced-motion: reduce) { .featured-shot img { transition: none; transform: none !important; } }
+
+.contact-name { font-family: var(--font-body); font-size: 1.05rem; font-weight: 700; }
+.score { font-family: var(--font-body); font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 700; color: var(--ink); }
+
+.shots-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 14px; border: 1px solid var(--edge); }
+.shots-track img { flex: 0 0 100%; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; scroll-snap-align: start; }
+.shots-count { position: absolute; top: 10px; right: 10px; padding: 2px 10px; border-radius: 999px; background: rgba(0, 0, 0, 0.65); color: #fff; font-size: 0.75rem; }
+.shots-arrow { position: absolute; top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 999px; background: rgba(255, 255, 255, 0.92); color: #1a1a1a; cursor: pointer; }
+.shots-dot { width: 24px; height: 24px; display: grid; place-items: center; cursor: pointer; }
+.shots-dot::before { content: ""; width: 7px; height: 7px; border-radius: 999px; background: var(--gold-line); }
+.shots-dot[aria-current="true"]::before { background: var(--sun); }

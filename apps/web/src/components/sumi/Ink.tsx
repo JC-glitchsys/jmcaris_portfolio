@@ -92,7 +92,7 @@ export function SectionHeading({
         {children}
       </motion.h2>
       {subtitle && (
-        <motion.p variants={riseVariants} className={`sumi-text mt-8 max-w-xl ${center ? "mx-auto" : ""}`}>
+        <motion.p variants={riseVariants} className={`sumi-text mt-5 max-w-xl ${center ? "mx-auto" : ""}`}>
           {subtitle}
         </motion.p>
       )}

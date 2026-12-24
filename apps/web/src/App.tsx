@@ -7,6 +7,7 @@ import ThingsImBuilding from "./components/sections/ThingsImBuilding";
 import AboutMe from "./components/sections/AboutMe";
 import Testimonials from "./components/sections/Testimonials";
 import ToolsSection from "./components/sections/ToolsSection";
+import LakbayLanaoCase from "./components/case/LakbayLanao";
 import Navbar from "./components/layout/Navbar";
 import GalleryPage from "./components/gallery/GalleryPage";
 import ScrollManager from "./components/ScrollManager";
@@ -37,9 +38,6 @@ function shouldShowIntro(): boolean {
 
 type Phase = "loading" | "revealing" | "done";
 
-const contactCard = "sumi-card group flex items-center gap-4 p-5 hover:-translate-y-1";
-const contactIcon =
-  "sumi-tile flex size-11 shrink-0 items-center justify-center transition group-hover:bg-[rgba(201,169,106,0.16)]";
 
 export function App() {
   const [phase, setPhase] = useState<Phase>(() => (shouldShowIntro() ? "loading" : "done"));
@@ -104,7 +102,7 @@ export function App() {
               </h1>
 
               <p className="sumi-text mt-5 max-w-md !font-medium !text-[1rem] !leading-[1.9] sm:text-[1.05rem]">
-                Hi, I'm Jonaidah Caris. I enjoy creating thoughtful digital
+                Frontend developer and UI designer, BSIT student at MSU Marawi. I enjoy creating thoughtful digital
                 experiences through frontend development, clean interfaces,
                 and visual design.
               </p>
@@ -167,55 +165,52 @@ export function App() {
               </div>
 
               {/* Contact links */}
-              <div className="mx-auto grid w-full max-w-6xl gap-5 sm:grid-cols-2 lg:grid-cols-4">
-                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=jmcarisss%40gmail.com" target="_blank" rel="noreferrer" className={contactCard}>
-                  <span className={contactIcon} style={{ borderColor: "var(--gold-line)", color: "var(--gold-deep)" }}>
+              <div className="mx-auto grid w-full max-w-3xl gap-4 sm:grid-cols-2">
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=jmcarisss%40gmail.com" target="_blank" rel="noreferrer" className="contact-card">
+                  <span className="contact-seal">
                     <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
                       <rect x="3" y="5" width="18" height="14" rx="2" />
                       <path d="m4 7 8 6 8-6" />
                     </svg>
                   </span>
-                  <span>
-                    <span className="sumi-label block" style={{ color: "var(--ink)" }}>Email / Gmail</span>
-                    <span className="sumi-text-sm mt-1 block">Send me a message ↗</span>
+                  <span className="min-w-0">
+                    <span className="contact-name">Email</span>
+                    <span className="sumi-text-sm block truncate">jmcarisss@gmail.com</span>
                   </span>
                 </a>
-
-                <a href="https://www.linkedin.com/in/jonaidah-c-7ba2aa367?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noreferrer" className={contactCard}>
-                  <span className={contactIcon} style={{ borderColor: "var(--gold-line)", color: "var(--gold-deep)" }}>
+                <a href="https://www.linkedin.com/in/jonaidah-c-7ba2aa367?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noreferrer" className="contact-card">
+                  <span className="contact-seal">
                     <svg className="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                       <path d="M5.2 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4ZM3.5 9h3.4v11.5H3.5V9Zm5.5 0h3.3v1.6h.1a3.6 3.6 0 0 1 3.2-1.8c3.4 0 4 2.2 4 5.1v6.6h-3.4v-5.9c0-1.4 0-3.1-1.9-3.1s-2.1 1.5-2.1 3v6H9V9Z" />
                     </svg>
                   </span>
-                  <span>
-                    <span className="sumi-label block" style={{ color: "var(--ink)" }}>LinkedIn</span>
-                    <span className="sumi-text-sm mt-1 block">Professional profile ↗</span>
+                  <span className="min-w-0">
+                    <span className="contact-name">LinkedIn</span>
+                    <span className="sumi-text-sm block truncate">Jonaidah Caris</span>
                   </span>
                 </a>
-
-                <a href="https://www.instagram.com/jocarisss?lqvp=MW8zdHdyaWhueHp6dQ==" target="_blank" rel="noreferrer" className={contactCard}>
-                  <span className={contactIcon} style={{ borderColor: "var(--gold-line)", color: "var(--gold-deep)" }}>
+                <a href="https://www.instagram.com/jocarisss?lqvp=MW8zdHdyaWhueHp6dQ==" target="_blank" rel="noreferrer" className="contact-card">
+                  <span className="contact-seal">
                     <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
                       <rect x="3" y="3" width="18" height="18" rx="5" />
                       <circle cx="12" cy="12" r="4" />
                       <circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none" />
                     </svg>
                   </span>
-                  <span>
-                    <span className="sumi-label block" style={{ color: "var(--ink)" }}>Instagram</span>
-                    <span className="sumi-text-sm mt-1 block">Social / creative work ↗</span>
+                  <span className="min-w-0">
+                    <span className="contact-name">Instagram</span>
+                    <span className="sumi-text-sm block truncate">@jocarisss</span>
                   </span>
                 </a>
-
-                <a href="https://github.com/JC-glitchsys" target="_blank" rel="noreferrer" className={contactCard}>
-                  <span className={contactIcon} style={{ borderColor: "var(--gold-line)", color: "var(--gold-deep)" }}>
+                <a href="https://github.com/JC-glitchsys" target="_blank" rel="noreferrer" className="contact-card">
+                  <span className="contact-seal">
                     <svg className="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                       <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.68-3.76-1.32-3.76-1.32-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.76 2.02 3.45 1.44.1-.72.4-1.21.7-1.49-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.21 1.15-2.99-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.04-1.14 3.04-1.14.61 1.53.23 2.67.12 2.95.71.78 1.14 1.77 1.14 2.99 0 4.29-2.61 5.23-5.1 5.51.4.35.75 1.03.75 2.08v3.08c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z" />
                     </svg>
                   </span>
-                  <span>
-                    <span className="sumi-label block" style={{ color: "var(--ink)" }}>GitHub</span>
-                    <span className="sumi-text-sm mt-1 block">Code and projects ↗</span>
+                  <span className="min-w-0">
+                    <span className="contact-name">GitHub</span>
+                    <span className="sumi-text-sm block truncate">JC-glitchsys</span>
                   </span>
                 </a>
               </div>
@@ -249,12 +244,13 @@ export function App() {
                 </a>
               </div>
               <p className="sumi-text-sm !text-[0.72rem]">© {new Date().getFullYear()} All rights reserved.</p>
-              <nav className="flex flex-wrap justify-center gap-5 sm:justify-start">
+              <nav aria-label="Footer" className="flex flex-wrap justify-center gap-5 sm:justify-start">
                 {[
                   ["Projects", "#projects"],
                   ["About", "#about"],
                   ["Tools", "#tools"],
                   ["Testimonials", "#testimonials"],
+                  ["Contact", "#contact"],
                 ].map(([label, href]) => (
                   <a key={label} href={href} className="sumi-label !text-[0.6rem] transition-colors hover:!text-[color:var(--gold-deep)]">
                     {label}
@@ -266,6 +262,7 @@ export function App() {
                 </>
               }
             />
+            <Route path="/lakbay-lanao" element={<LakbayLanaoCase />} />
             <Route path="/visual-editorial" element={<GalleryPage slug="visual-editorial" />} />
             <Route path="/ui-ux-design" element={<GalleryPage slug="ui-ux-design" />} />
             <Route path="/frontend-projects" element={<GalleryPage slug="frontend-projects" />} />

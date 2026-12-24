@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { FeaturedProject } from "../case/LakbayLanao";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, Layers3 } from "lucide-react";
 import { Reveal, SectionHeading } from "../sumi/Ink";
@@ -139,7 +140,7 @@ export default function ThingsImBuilding() {
   
 
   return (
-    <section id="projects" className="scroll-mt-12 pb-20 pt-10 sm:pb-24 sm:pt-14 lg:pb-28 lg:pt-16">
+    <section id="projects" className="scroll-mt-12 py-16 sm:py-24">
       <div className="mx-auto max-w-360">
         <SectionHeading
           align="center"
@@ -149,6 +150,8 @@ export default function ThingsImBuilding() {
         >
           Things I’m <span className="sumi-accent">Building.</span>
         </SectionHeading>
+
+        <FeaturedProject />
 
         <div className="grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-2 xl:grid-cols-3">
           {projects.map((project, index) => (

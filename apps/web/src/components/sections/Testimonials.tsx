@@ -464,7 +464,7 @@ export default function Testimonials() {
   return (
     <section
       id="testimonials"
-      className="scroll-mt-24 py-16 sm:py-20 lg:py-24"
+      className="scroll-mt-12 py-16 sm:py-24"
     >
       <Reveal>
         <div className="testimonial-heading">
