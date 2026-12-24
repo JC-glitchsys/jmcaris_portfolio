@@ -12,10 +12,9 @@ const NAV_ITEMS = [
   { id: "about", label: "About" },
   { id: "tools", label: "Tools" },
   { id: "testimonials", label: "Testimonials" },
+  { id: "contact", label: "Contact" },
 ];
 const SECTION_IDS = NAV_ITEMS.map((i) => i.id).filter((id) => id !== "home");
-// The footer (id "contact") has no nav item of its own; watching it just lets the pill step aside there.
-const SPY_IDS = [...SECTION_IDS, "contact"];
 
 /** Anchor on the home page; a router link back to "/#section" from the gallery pages. */
 function NavAnchor({
@@ -65,7 +64,7 @@ export default function Navbar() {
   // Active item: the gallery pages belong to "Projects"; on the home page it follows the scroll.
   // A click claims the indicator immediately so it slides once instead of hopping through
   // every section it scrolls past.
-  const spy = useScrollSpy(isHome ? SPY_IDS : []);
+  const spy = useScrollSpy(isHome ? SECTION_IDS : []);
   const [pending, setPending] = useState<string | null>(null);
   const activeId = !isHome ? "projects" : (pending ?? spy);
 
@@ -89,8 +88,17 @@ export default function Navbar() {
   useEffect(() => {
     if (!menuOpen) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
+    const onDown = (e: PointerEvent) => !(e.target as Element).closest(".sumi-nav") && setMenuOpen(false);
+    const wide = window.matchMedia("(min-width: 768px)");
+    const onWide = () => wide.matches && setMenuOpen(false);
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    window.addEventListener("pointerdown", onDown);
+    wide.addEventListener("change", onWide);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("pointerdown", onDown);
+      wide.removeEventListener("change", onWide);
+    };
   }, [menuOpen]);
 
   return (

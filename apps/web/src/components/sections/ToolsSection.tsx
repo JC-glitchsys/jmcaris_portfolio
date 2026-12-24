@@ -123,7 +123,7 @@ function Orbit({ group }: { group: Group }) {
 
 export default function ToolsSection() {
   return (
-    <section id="tools" className="relative scroll-mt-12 py-24 sm:py-28">
+    <section id="tools" className="relative scroll-mt-12 py-16 sm:py-24">
       <div className="relative z-10">
         <SectionHeading
           eyebrow="Tools & Technologies"
