@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Reveal } from "../sumi/Ink";
 import ShotSlider from "./ShotSlider";
 import { asset } from "../sumi/hooks";
@@ -62,10 +62,21 @@ export default function LakbayLanaoCase() {
       </dl>
       <div className="mt-6">{liveButton}</div>
       <div className="mt-10"><ShotSlider images={SHOTS} label="LAKBAY LANAO screenshots" /></div>
-      <h2 className="sumi-h3 mt-14">The problem</h2>
-      <p className="sumi-text about-panel mt-4 p-6 sm:p-8">Tourism promotion in Lanao del Sur relied mostly on social media, and the existing website was incomplete and static. The project set out to replace it with one interactive platform that helps PTCAO promote the province.</p>
-      <h2 className="sumi-h3 mt-14">The solution</h2>
-      <p className="sumi-text about-panel mt-4 p-6 sm:p-8">Tourists can browse destinations, ask GARI (an AI chatbot), prepare an itinerary and leave ratings. Tourism staff manage content and media, while administrators manage accounts, logs, analytics and the chatbot’s knowledge base. We used an iterative SDLC in close coordination with PTCAO.</p>
+      <h2 className="sumi-h3 mt-14">From challenge to solution</h2>
+      <section className="case-flow mt-4" aria-label="Project challenge and response">
+        <div className="case-flow-side">
+          <p className="case-flow-label">The challenge</p>
+          <h3 className="case-flow-heading">Tourism information was scattered and hard to explore.</h3>
+          <p className="sumi-text mt-3">Promotion relied mostly on social media, while the existing website was incomplete and static. PTCAO needed one interactive platform to help promote the province.</p>
+        </div>
+        <div className="case-flow-connector" aria-hidden="true"><ArrowRight className="size-5" /></div>
+        <div className="case-flow-side case-flow-response">
+          <p className="case-flow-label">What we built</p>
+          <h3 className="case-flow-heading">One guide for discovering Lanao del Sur.</h3>
+          <p className="sumi-text mt-3">Tourists can explore destinations, ask GARI for help, prepare itineraries and leave ratings. PTCAO staff manage content, while administrators oversee accounts, analytics and the chatbot’s knowledge base.</p>
+          <p className="sumi-text-sm mt-4">Built iteratively in close coordination with PTCAO.</p>
+        </div>
+      </section>
       <h2 className="sumi-h3 mt-14">What I worked on</h2>
       {WORK.map(([title, text]) => (
         <section key={title} className="about-panel mt-4 p-6 sm:p-8">
