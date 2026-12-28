@@ -616,7 +616,7 @@ img {
   flex-direction: column;
   height: 100%;
   padding: 13px;
-  border: 1px solid color-mix(in srgb, var(--w-accent) 22%, var(--w-edge));
+  border: 1.5px solid color-mix(in srgb, var(--w-accent) 22%, var(--w-edge));
   border-radius: 22px;
   background: var(--w-body);
   box-shadow: 0 2px 8px -6px color-mix(in srgb, var(--w-accent) 42%, transparent), 0 14px 28px -22px var(--shadow-ink);
