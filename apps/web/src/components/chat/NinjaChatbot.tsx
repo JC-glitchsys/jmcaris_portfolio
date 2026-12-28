@@ -287,7 +287,7 @@ export default function NinjaChatbot() {
               <button type="button" onClick={() => { setShowPrompt(false); setOpen(true); }} className="block w-full text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#727780]">
                 <span className="block text-xs font-semibold text-[#34363B]">Hi! Have a question?</span>
                 <span className="mt-1 block text-[0.68rem] leading-relaxed text-[#646870]">Ask me about Jonaidah’s skills and projects.</span>
-              </button>
+              </button>b
             </div>
           </motion.div>
         )}
