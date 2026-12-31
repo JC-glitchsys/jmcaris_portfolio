@@ -8,7 +8,17 @@ import { asset } from "../sumi/hooks";
 const LIVE = "https://lakbay-lanao-system-9e744.web.app/";
 const shot = (file: string) => asset(`gallery/frontend-projects/LAKBAY LANAO/${file}`);
 const STACK = "React.js, Tailwind CSS, Node.js, Express.js, Firebase, ChromaDB, Cloudinary, Google Maps API";
-const SHOTS = ["1.png", "1.1.png", "1.2.png", "1.3.png", "1.4.png"].map(shot);
+const SHOTS = [
+  "Screenshot 2026-12-30 154152.png",
+  "Screenshot 2026-12-30 155204.png",
+  "Screenshot 2026-12-30 155719.png",
+  "Screenshot 2026-12-31 223320.png",
+  "Screenshot 2026-12-31 223404.png",
+  "Screenshot 2026-12-31 223520.png",
+  "Screenshot 2026-12-31 223632.png",
+  "Screenshot 2026-12-31 223648.png",
+  "Screenshot 2026-12-31 223715.png",
+].map(shot);
 const WORK = [
   ["Interface", "Built the interface with React.js and Tailwind CSS, with Google Maps for interactive destination tracking."],
   ["Chatbot", "Built a Retrieval-Augmented Generation (RAG) workflow with ChromaDB as the vector store."],
@@ -29,7 +39,7 @@ export function FeaturedProject() {
         <div className="min-w-0"><ShotSlider images={SHOTS} label="LAKBAY LANAO preview" /></div>
         <div className="flex flex-col justify-center px-2 py-4 sm:px-4 lg:px-8">
           <p className="sumi-pill sumi-label self-start">Featured project, 2026</p>
-          <h3 className="sumi-h2 mt-5 !text-[clamp(1.8rem,3.4vw,2.6rem)]">Lakbay Lanao</h3>
+          <h3 className="sumi-h2 featured-project-title mt-5 !text-[clamp(1.4rem,2.8vw,2rem)]">Lakbay Lanao</h3>
           <p className="sumi-text mt-4">A chatbot-enabled tourist guide for Lanao del Sur. I worked as UI designer, frontend developer and QA.</p>
           <ul className="mt-5 flex flex-wrap gap-2" aria-label="Built with">
             {["React", "Tailwind CSS", "Firebase", "ChromaDB"].map((t) => <li key={t} className="sumi-tile sumi-text-sm px-3 py-1">{t}</li>)}

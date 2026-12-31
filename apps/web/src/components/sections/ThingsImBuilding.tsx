@@ -22,7 +22,7 @@ type ProjectPreview = { id: string; image: string; focus?: string };
 
 const projects: Project[] = [
   {
-    title: "Visual & Editorial",
+    title: "Visual and Editorial",
     description: "Layouts, pubmats, and publication releases.",
     slug: "visual-editorial",
     href: "/visual-editorial",
@@ -49,9 +49,10 @@ const projects: Project[] = [
 
 function ProjectCard({ project }: { project: Project }) {
   const hasFourPreviews = project.slug === "visual-editorial" || project.slug === "frontend-projects";
-  // Use four evenly sized cover tiles for Visual & Editorial.
+  const isEditorial = project.slug === "visual-editorial";
+  // Use the editorial bento layout for its four cover tiles.
   const previews: ProjectPreview[] = project.slug === "visual-editorial"
-    ? ["7.3.png", "11.png", "1.4.png", "2.1.png"].map((file) => ({ id: file, image: `gallery/visual-editorial/${file}` }))
+    ? ["7.3.png", "10.png", "1.4.png", "15.png"].map((file) => ({ id: file, image: `gallery/visual-editorial/${file}` }))
     : galleryPages[project.slug].items.flatMap((item) => {
         const image = item.image ?? item.images?.[0]?.image;
         return image ? [{ id: item.id, image, focus: item.focus }] : [];
@@ -82,7 +83,7 @@ function ProjectCard({ project }: { project: Project }) {
     >
       {showSkeleton && (
         <span className="work-card-skeleton" aria-hidden="true">
-          <span className={`work-previews ${hasFourPreviews ? "work-previews-four" : ""}`}>
+          <span className={`work-previews ${hasFourPreviews ? "work-previews-four" : ""} ${isEditorial ? "work-previews-editorial" : ""}`}>
             {previews.map((item) => <span key={item.id} className="work-tile work-skeleton-tile" />)}
           </span>
           <span className="work-body">
@@ -98,7 +99,7 @@ function ProjectCard({ project }: { project: Project }) {
       )}
 
       <span className={showSkeleton ? "invisible" : "contents"} aria-hidden={showSkeleton}>
-        <span className={`work-previews ${hasFourPreviews ? "work-previews-four" : ""}`} aria-hidden="true">
+        <span className={`work-previews ${hasFourPreviews ? "work-previews-four" : ""} ${isEditorial ? "work-previews-editorial" : ""}`} aria-hidden="true">
           {previews.map((item) => (
             <span key={item.id} className="work-tile">
               <img
