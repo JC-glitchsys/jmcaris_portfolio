@@ -11,6 +11,8 @@ export type GalleryItem = {
   focus?: string;
   /** Real public deployment URL (https only). */
   liveUrl?: string;
+  /** Optional autoplaying project demo video, referenced under /public. */
+  video?: string;
   /** Optional small project mark shown beside its frontend gallery title. */
   logo?: string;
   /** Multiple images are treated as a group and opened as a manual slider. */
@@ -122,7 +124,7 @@ export const galleryPages: Record<GalleryPageData["slug"], GalleryPageData> = {
   "visual-editorial": {
     slug: "visual-editorial",
     eyebrow: "Visual Communication",
-    title: "Visual & ",
+    title: "Visual and ",
     accent: "Editorial.",
     subtitle: "Publication layouts, pubmats, and editorial designs.",
     items: visualItems,
@@ -135,13 +137,18 @@ export const galleryPages: Record<GalleryPageData["slug"], GalleryPageData> = {
     subtitle: "Selected interface work for student services and tourism in Lanao.",
     items: [
       {
-        id: "uiux-msu-akan",
-        title: "MSU Akan Student Portal",
-        logo: "logo/MSU-OFFICIAL-LOGO-Original-2MB.png",
-        caption: "A student portal concept with sign-in, dashboard, profile, and course management screens.",
+        id: "uiux-loop",
+        title: "Loop",
+        logo: "logo/loop.png",
+        caption: "A social app concept for connecting, sharing, and discovering posts.",
         images: [
-          { image: "gallery/ui-ux-design/sign in mini akan project.png", caption: "MSU Akan · Sign in", alt: "MSU Akan student portal sign-in landing page." },
-          { image: "gallery/ui-ux-design/grouped mini uiux activity (1).png", caption: "MSU Akan · Student portal screens", alt: "Student portal screens for dashboard, profile, courses, and account details." },
+          { image: "gallery/ui-ux-design/Loop/01 Login.png", caption: "Loop · Login", alt: "Login screen for the Loop app." },
+          { image: "gallery/ui-ux-design/Loop/02 Home.png", caption: "Loop · Home", alt: "Home feed screen for the Loop app." },
+          { image: "gallery/ui-ux-design/Loop/03 Search.png", caption: "Loop · Search", alt: "Search screen for discovering content in Loop." },
+          { image: "gallery/ui-ux-design/Loop/06 Profile.png", caption: "Loop · Profile", alt: "User profile screen in the Loop app." },
+          { image: "gallery/ui-ux-design/Loop/08 Thread.png", caption: "Loop · Thread", alt: "Discussion thread screen in the Loop app." },
+          { image: "gallery/ui-ux-design/Loop/11 Edit Profile.png", caption: "Loop · Edit profile", alt: "Profile editing screen in the Loop app." },
+          { image: "gallery/ui-ux-design/Loop/Section 1.png", caption: "Loop · Full screen overview", alt: "Full overview board of the Loop app screens." },
         ],
       },
       {
@@ -150,12 +157,10 @@ export const galleryPages: Record<GalleryPageData["slug"], GalleryPageData> = {
         logo: "logo/cics-clearance-logo.png",
         caption: "A digital clearance portal concept for student requests, approvals, notifications, and fee payment.",
         images: [
-          { image: "gallery/ui-ux-design/cics clearance login.png", caption: "CICS E-Clearance · Sign in", alt: "CICS E-Clearance sign-in page and portal introduction." },
-          { image: "gallery/ui-ux-design/register cics clearance.png", caption: "CICS E-Clearance · Registration", alt: "Student registration form for the CICS E-Clearance portal." },
-          { image: "gallery/ui-ux-design/cics clearance payement.png", caption: "CICS E-Clearance · Payment", alt: "Department payment dialog with QR code and reference number entry." },
-          { image: "gallery/ui-ux-design/grouped mini uiux activity (2).png", caption: "CICS E-Clearance · Interface overview", alt: "Overview collage of student and administrator clearance interfaces." },
-          { image: "gallery/ui-ux-design/grouped mini uiux activity (11).png", caption: "CICS E-Clearance · Student dashboard", alt: "Student dashboard showing clearance progress, status, and notifications." },
-          { image: "gallery/ui-ux-design/grouped mini uiux activity (8).png", caption: "CICS E-Clearance · Clearance records", alt: "Clearance record table with office requirements and approval statuses." },
+          { image: "gallery/ui-ux-design/CICS clearance/01 Sign In & Register (All Users).png", caption: "CICS E-Clearance · Sign in and registration", alt: "CICS E-Clearance sign-in and registration screens for all users." },
+          { image: "gallery/ui-ux-design/CICS clearance/02 Student.png", caption: "CICS E-Clearance · Student", alt: "Student interface for the CICS E-Clearance portal." },
+          { image: "gallery/ui-ux-design/CICS clearance/03 Admin.png", caption: "CICS E-Clearance · Admin", alt: "Administrator interface for the CICS E-Clearance portal." },
+          { image: "gallery/ui-ux-design/CICS clearance/04 Officer.png", caption: "CICS E-Clearance · Officer", alt: "Officer interface for reviewing CICS E-Clearance requests." },
         ],
       },
       {
@@ -165,11 +170,10 @@ export const galleryPages: Record<GalleryPageData["slug"], GalleryPageData> = {
         caption: "A tourism guide experience for Lanao del Sur, from visitor discovery and maps to content management.",
         liveUrl: "https://lakbay-lanao-system-9e744.web.app/",
         images: [
-          { image: "gallery/ui-ux-design/grouped mini uiux activity (3).png", caption: "LAKBAY LANAO · Experience overview", alt: "Overview of the LAKBAY LANAO landing page, destination views, and visitor tools." },
-          { image: "gallery/ui-ux-design/grouped mini uiux activity (6).png", caption: "LAKBAY LANAO · Visitor landing page", alt: "Full-page LAKBAY LANAO tourism landing page with featured destinations and travel tools." },
-          { image: "gallery/ui-ux-design/lakbay lanao.jpg", caption: "LAKBAY LANAO · Destination discovery", alt: "Tourism page showing events, destination map, and multimedia gallery." },
-          { image: "gallery/ui-ux-design/lakbay lanao ui ux.png", caption: "LAKBAY LANAO · Search and map", alt: "Destination search panel over the LAKBAY LANAO map and travel page." },
-          { image: "gallery/ui-ux-design/grouped mini uiux activity (4).png", caption: "LAKBAY LANAO · Content management", alt: "Staff interface concepts for managing tourism data, content, accounts, and ratings." },
+          { image: "gallery/ui-ux-design/lakbay lanao/Visitor (Public).png", caption: "LAKBAY LANAO · Visitor", alt: "Public visitor interface for exploring Lakbay Lanao." },
+          { image: "gallery/ui-ux-design/lakbay lanao/Tourist.jpg", caption: "LAKBAY LANAO · Tourist", alt: "Tourist interface for the Lakbay Lanao guide." },
+          { image: "gallery/ui-ux-design/lakbay lanao/Tourism Staff.png", caption: "LAKBAY LANAO · Tourism staff", alt: "Tourism staff interface for managing Lakbay Lanao content." },
+          { image: "gallery/ui-ux-design/lakbay lanao/Administrator.png", caption: "LAKBAY LANAO · Administrator", alt: "Administrator interface for Lakbay Lanao." },
         ],
       },
     ],
@@ -182,27 +186,65 @@ export const galleryPages: Record<GalleryPageData["slug"], GalleryPageData> = {
     subtitle: "React websites and interactive frontend projects.",
     items: [
       {
-        id: "frontend-pair-me",
-        title: "PAIR ME",
-        logo: "logo/pair me.png",
-        caption: "A tool for pairing pastel colors and fonts.",
-        liveUrl: "https://jc-glitchsys.github.io/pair-me/",
-        images: ["2.png", "2.1.png", "2.2.png", "2.3.png", "2.4.png"].map((file, i) => ({
-          image: `gallery/frontend-projects/PAIR ME/${file}`,
-          caption: `PAIR ME · Screen ${i + 1}`,
-          alt: `PAIR ME frontend screenshot ${i + 1}`,
-        })),
-      },
-      {
         id: "frontend-lakbay-lanao",
         title: "LAKBAY LANAO",
         logo: "logo/LAKBAY LANAO FIGURES.png",
         caption: "A tourism guide to destinations across Lanao del Sur.",
         liveUrl: "https://lakbay-lanao-system-9e744.web.app/",
-        images: ["1.png", "1.1.png", "1.2.png", "1.3.png", "1.4.png", "1.5.png", "1.6.png", "1.7.png", "1.7 (2).png", "1.8.png", "1.9.png"].map((file, i) => ({
+        images: [
+          "Screenshot 2026-12-30 154152.png",
+          "Screenshot 2026-12-30 155204.png",
+          "Screenshot 2026-12-30 155719.png",
+          "Screenshot 2026-12-31 223320.png",
+          "Screenshot 2026-12-31 223404.png",
+          "Screenshot 2026-12-31 223520.png",
+          "Screenshot 2026-12-31 223632.png",
+          "Screenshot 2026-12-31 223648.png",
+          "Screenshot 2026-12-31 223715.png",
+        ].map((file, i) => ({
           image: `gallery/frontend-projects/LAKBAY LANAO/${file}`,
           caption: `LAKBAY LANAO · Screen ${i + 1}`,
           alt: `LAKBAY LANAO frontend screenshot ${i + 1}`,
+        })),
+      },
+      {
+        id: "frontend-cafe-pos",
+        title: "CAFE MINI POS",
+        logo: "logo/pos.png",
+        caption: "A café point-of-sale system for orders, payments, inventory, and store management.",
+        images: [
+          "Screenshot 2026-12-31 235142.png",
+          "Screenshot 2026-12-31 235202.png",
+          "Screenshot 2026-12-31 235233.png",
+          "Screenshot 2026-12-31 235245.png",
+          "Screenshot 2026-12-31 235327.png",
+          "Screenshot 2026-12-31 235347.png",
+          "Screenshot 2026-12-31 235421.png",
+          "Screenshot 2026-12-31 235432.png",
+          "Screenshot 2026-12-31 235506.png",
+          "Screenshot 2026-12-31 235548.png",
+        ].map((file, i) => ({
+          image: `gallery/frontend-projects/POS System fror mini cafe shop/${file}`,
+          caption: `Cafe Mini POS · Screen ${i + 1}`,
+          alt: `Cafe Mini POS screen ${i + 1}`,
+        })),
+      },
+      {
+        id: "frontend-loop",
+        title: "LOOP",
+        logo: "logo/loop.png",
+        caption: "A threads-based social platform for the MSU community.",
+        video: "gallery/frontend-projects/LOOP/Screen Recording 2026-12-31 233538.mp4",
+      },
+      {
+        id: "frontend-cics-clearance",
+        title: "CICS Clearance",
+        logo: "logo/cics-clearance-logo.png",
+        caption: "A student clearance system for requests and approvals.",
+        images: ["1.png", "2.png", "3.png", "5.png", "6.png", "7.png", "8.png", "9.png", "10.png"].map((file, i) => ({
+          image: `gallery/frontend-projects/CICS Clearance/${file}`,
+          caption: `CICS Clearance · Screen ${i + 1}`,
+          alt: `CICS Clearance frontend screenshot ${i + 1}`,
         })),
       },
       {
@@ -217,14 +259,15 @@ export const galleryPages: Record<GalleryPageData["slug"], GalleryPageData> = {
         })),
       },
       {
-        id: "frontend-cics-clearance",
-        title: "CICS Clearance",
-        logo: "logo/cics-clearance-logo.png",
-        caption: "A student clearance system for requests and approvals.",
-        images: ["1.png", "2.png", "3.png", "5.png", "6.png", "7.png", "8.png", "9.png", "10.png"].map((file, i) => ({
-          image: `gallery/frontend-projects/CICS Clearance/${file}`,
-          caption: `CICS Clearance · Screen ${i + 1}`,
-          alt: `CICS Clearance frontend screenshot ${i + 1}`,
+        id: "frontend-pair-me",
+        title: "PAIR ME",
+        logo: "logo/pair me.png",
+        caption: "A tool for pairing pastel colors and fonts.",
+        liveUrl: "https://jc-glitchsys.github.io/pair-me/",
+        images: ["2.png", "2.1.png", "2.2.png", "2.3.png", "2.4.png"].map((file, i) => ({
+          image: `gallery/frontend-projects/PAIR ME/${file}`,
+          caption: `PAIR ME · Screen ${i + 1}`,
+          alt: `PAIR ME frontend screenshot ${i + 1}`,
         })),
       },
     ],

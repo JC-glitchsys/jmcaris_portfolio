@@ -172,9 +172,17 @@ function FrontendProjectGallery({ items, onOpen, autoPlay = true }: { items: Gal
               </div>
 
               <div className="relative" aria-live="polite">
-                {currentImage && (
-                  <button type="button" onClick={() => onOpen(projectIndex, activeSlide)} aria-label={`Open ${item.title}, screen ${activeSlide + 1}`} className="block w-full cursor-zoom-in bg-white">
-                    <img src={asset(currentImage.image)} alt={currentImage.alt} loading="lazy" decoding="async" draggable={false} className="block h-auto w-full select-none" />
+                {item.video ? (
+                  <video src={asset(item.video)} className="block h-auto w-full" autoPlay muted loop playsInline controls preload="metadata" aria-label={`${item.title} demo video`} />
+                ) : currentImage && (
+                  <button type="button" onClick={() => onOpen(projectIndex, activeSlide)} aria-label={`Open ${item.title}, screen ${activeSlide + 1}`} className={`block w-full cursor-zoom-in ${item.id === "uiux-loop" ? "bg-[var(--parchment)]" : "bg-white"}`}>
+                    {item.id === "frontend-cics-clearance" ? (
+                      <span className="mx-auto block w-full overflow-hidden" style={{ aspectRatio: "1920 / 877" }}>
+                        <img src={asset(currentImage.image)} alt={currentImage.alt} loading="lazy" decoding="async" draggable={false} className="block h-full w-full select-none object-cover" style={{ objectPosition: "center 65%" }} />
+                      </span>
+                    ) : (
+                      <img src={asset(currentImage.image)} alt={currentImage.alt} loading="lazy" decoding="async" draggable={false} className={`block h-auto select-none ${item.id === "uiux-loop" ? "mx-auto" : "w-full"}`} style={item.id === "uiux-loop" ? { width: "min(100%, 340px)" } : undefined} />
+                    )}
                   </button>
                 )}
                 {images.length > 1 && <>

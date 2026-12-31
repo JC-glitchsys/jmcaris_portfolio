@@ -159,6 +159,39 @@ export default function HeroSumi({ play }: { play: boolean }) {
         />
       </motion.div>
 
+      {/* Cherry blossoms: medium-size ink-and-watercolor branch on the left. */}
+      <motion.div
+        className="absolute left-[-25%] top-[14%] z-[1] w-[clamp(220px,55vw,300px)] origin-[8%_92%] md:left-[-9%] md:top-[13%] md:w-[clamp(340px,30vw,540px)]"
+        initial={{ opacity: 0, rotate: -2 }}
+        animate={play ? { opacity: 0.78, rotate: reduce ? 0 : [-1.2, 1.2, -1.2] } : { opacity: 0, rotate: -2 }}
+        transition={{
+          opacity: { duration: reduce ? 0 : 1.5, delay: reduce ? 0 : 0.4 },
+          rotate: reduce ? { duration: 0 } : { duration: 14, repeat: Infinity, ease: "easeInOut" },
+        }}
+      >
+        <img
+          src={asset("images/hero/cherry-blossom-branch.png")}
+          alt=""
+          draggable={false}
+          decoding="async"
+          className="block h-auto w-full select-none"
+        />
+      </motion.div>
+
+      {/* A few soft petals drift down from the branch. */}
+      {[0, 1, 2].map((petal) => (
+        <motion.span
+          key={petal}
+          className="absolute z-[1] block h-2.5 w-1.5 rounded-[80%_20%_70%_30%] bg-[#d88991]/70"
+          style={{ left: `${17 + petal * 5}%`, top: `${28 + petal * 6}%` }}
+          initial={{ opacity: 0, x: 0, y: 0, rotate: 0 }}
+          animate={play && !reduce
+            ? { opacity: [0, 0.72, 0], x: [0, 16 + petal * 9, 35 + petal * 12], y: [0, 42, 94], rotate: [0, 90, 210] }
+            : { opacity: 0 }}
+          transition={{ duration: 8 + petal * 1.5, delay: 1.2 + petal * 2, repeat: Infinity, ease: "easeInOut" }}
+        />
+      ))}
+
       {/* Landscape: fades into the washi paper at the bottom edge */}
       <div
         className="absolute inset-0"

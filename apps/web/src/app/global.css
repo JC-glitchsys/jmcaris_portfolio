@@ -185,6 +185,11 @@ img {
   line-height: 1.25;
   color: var(--ink);
 }
+.featured-project-title {
+  font-family: var(--font-body);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
 .sumi-accent {
   color: var(--gold-deep);
 }
@@ -616,7 +621,7 @@ img {
   flex-direction: column;
   height: 100%;
   padding: 13px;
-  border: 1px solid color-mix(in srgb, var(--w-accent) 22%, var(--w-edge));
+  border: 1.5px solid color-mix(in srgb, var(--w-accent) 22%, var(--w-edge));
   border-radius: 22px;
   background: var(--w-body);
   box-shadow: 0 2px 8px -6px color-mix(in srgb, var(--w-accent) 42%, transparent), 0 14px 28px -22px var(--shadow-ink);
@@ -721,6 +726,28 @@ img {
 }
 .work-previews-four .work-tile:first-child {
   grid-row: auto;
+}
+.work-previews-editorial {
+  grid-template-columns: 1.2fr 0.8fr;
+  grid-template-rows: 1fr 1fr 0.8fr;
+  height: auto;
+  aspect-ratio: 1.05;
+}
+.work-previews-editorial .work-tile:first-child {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+}
+.work-previews-editorial .work-tile:nth-child(2) {
+  grid-column: 2;
+  grid-row: 1;
+}
+.work-previews-editorial .work-tile:nth-child(3) {
+  grid-column: 2;
+  grid-row: 2;
+}
+.work-previews-editorial .work-tile:nth-child(4) {
+  grid-column: 1 / span 2;
+  grid-row: 3;
 }
 .work-tile {
   position: relative;
@@ -1086,6 +1113,16 @@ img {
 .about-panel, .contact-card { background: rgba(255, 255, 255, 0.76); border: 1px solid rgba(201, 169, 106, 0.52); box-shadow: 0 1px 2px rgba(var(--ink-rgb), 0.04), 0 12px 28px -20px rgba(138, 107, 40, 0.3); backdrop-filter: blur(6px); }
 .about-panel { border-radius: 20px; }
 :root.dark :is(.about-panel, .contact-card) { background: rgba(var(--paper-rgb), 0.84); border-color: var(--gold-line); }
+.case-flow { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: stretch; overflow: hidden; border: 1px solid var(--gold-line); border-radius: 20px; background: color-mix(in srgb, var(--card-solid) 88%, var(--paper)); box-shadow: 0 12px 28px -24px var(--shadow-ink); }
+.case-flow-side { padding: clamp(1.25rem, 4vw, 2rem); }
+.case-flow-response { background: color-mix(in srgb, var(--gold-line) 9%, var(--card-solid)); }
+.case-flow-label { margin: 0; color: var(--gold-deep); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.16em; line-height: 1.4; text-transform: uppercase; }
+.case-flow-heading { margin: 0.9rem 0 0; color: var(--ink); font-family: var(--font-display); font-size: clamp(1.25rem, 2.5vw, 1.7rem); font-weight: 500; line-height: 1.25; }
+.case-flow-connector { display: grid; place-items: center; align-self: center; width: 2.5rem; height: 2.5rem; border: 1px solid var(--gold-line); border-radius: 999px; background: var(--card-solid); color: var(--gold-deep); }
+@media (max-width: 640px) {
+  .case-flow { grid-template-columns: minmax(0, 1fr); }
+  .case-flow-connector { width: 2rem; height: 2rem; justify-self: center; rotate: 90deg; }
+}
 .about-arch { border-radius: 999px 999px 16px 16px; border: 1px solid var(--gold-line); padding: 8px; }
 .about-row { border-top: 1px solid var(--edge); }
 .contact-card { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.5rem 1rem 1rem; border-radius: 999px; transition: border-color 0.3s ease, box-shadow 0.3s ease; }

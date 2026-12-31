@@ -99,7 +99,7 @@ export default function Contact() {
                 {link.icon}
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block text-sm font-medium text-[var(--ink)]">
+                <span className="block text-sm font-normal text-[var(--ink)]">
                   {link.label}
                   {link.external && <span className="sr-only"> (opens in a new tab)</span>}
                 </span>
